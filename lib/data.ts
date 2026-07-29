@@ -85,9 +85,48 @@ export interface Service {
   features: string[];
   gradient: string;
   color: string;
+  highlights?: { title: string; desc: string }[];
 }
 
 export const SERVICES: Service[] = [
+  {
+    id: "digital-marketing",
+    icon: "🚀",
+    title: "Digital Marketing",
+    desc: "Data-driven marketing campaigns, SEO/SEM management, content strategies, and growth engineering to scale your brand.",
+    content: `
+      Empower your brand with data-backed digital marketing strategies designed to increase visibility, attract high-intent leads, and drive measurable revenue growth. Our Digital Marketing service bridges creative storytelling with deep performance analytics to craft end-to-end campaigns tailored to your specific audience.
+      
+      From Search Engine Marketing (SEM) and Pay-Per-Click (PPC) campaigns on Google and Social Media platforms to automated email marketing workflows, we manage every touchpoint of your sales funnel. We implement precise target positioning, continuous A/B testing on landing pages, and real-time conversion tracking so every ad dollar delivers maximum return on investment (ROI).
+    `,
+    features: [
+      "PPC & Social Ads",
+      "Content & Copywriting",
+      "Email Automation",
+      "Analytics & CRO",
+    ],
+    gradient:
+      "linear-gradient(135deg, rgba(244,63,94,0.15), rgba(251,113,133,0.08))",
+    color: "#f43f5e",
+    highlights: [
+      {
+        title: "Targeted Ad Campaigns",
+        desc: "High-converting PPC and social media advertising optimized for low CPA and maximum ROI.",
+      },
+      {
+        title: "Content & SEO Strategy",
+        desc: "Compelling content creation and search strategy to build organic domain authority.",
+      },
+      {
+        title: "Conversion Rate Optimization",
+        desc: "Data-led landing page testing and funnel analysis to convert site traffic into active customers.",
+      },
+      {
+        title: "Marketing Automation",
+        desc: "Tailored email sequences and customer retention workflows that drive continuous engagement.",
+      },
+    ],
+  },
   {
     id: "web-dev",
     icon: "💻",

@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import styles from './Contact.module.css';
 
 const SERVICES_OPTIONS = [
+  'Digital Marketing',
   'Web Development',
   'UI/UX Design',
   'E-Commerce',
@@ -69,10 +70,10 @@ export default function Contact() {
         <div className="section-header-center">
           <div className="section-tag">📩 Get In Touch</div>
           <h2 className="section-title font-display">
-            Let's Build Something <span className="text-gradient">Great</span>
+            Let&apos;s Build Something <span className="text-gradient">Great</span>
           </h2>
           <p className="section-subtitle">
-            Have a project in mind? I'm currently available for freelance work. Let's make it happen.
+            Have a project in mind? I&apos;m currently available for freelance work. Let&apos;s make it happen.
           </p>
         </div>
 
@@ -83,7 +84,7 @@ export default function Contact() {
               <h3 className={styles.infoTitle}>Ready to start?</h3>
               <p className={styles.infoText}>
                 I typically respond within <strong>24 hours</strong>. Tell me about your project
-                and let's figure out how I can help.
+                and let&apos;s figure out how I can help.
               </p>
 
               <div className={styles.contactItems}>
@@ -111,7 +112,7 @@ export default function Contact() {
               <div className={styles.successMsg} role="alert">
                 <div className={styles.successIcon}>🎉</div>
                 <h3>Message Sent!</h3>
-                <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                <p>Thanks for reaching out. I&apos;ll get back to you within 24 hours.</p>
                 <button className="btn btn-outline" onClick={() => setStatus('idle')} id="contact-send-another">
                   Send Another Message
                 </button>

@@ -25,6 +25,16 @@ const SKILL_CATEGORIES = [
     ],
   },
   {
+    label: 'Digital Marketing',
+    icon: '📈',
+    skills: [
+      { name: 'SEO & SEM Strategy',      level: 92, color: '#f43f5e' },
+      { name: 'PPC & Google / Meta Ads', level: 88, color: '#f59e0b' },
+      { name: 'Content Marketing',        level: 86, color: '#ec4899' },
+      { name: 'Analytics & CRO',          level: 90, color: '#06b6d4' },
+    ],
+  },
+  {
     label: 'Tools & Cloud',
     icon: '☁️',
     skills: [
@@ -36,7 +46,12 @@ const SKILL_CATEGORIES = [
   },
 ];
 
-const TOOLS = ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'GraphQL', 'Docker', 'AWS', 'Figma', 'Git', 'Tailwind', 'Prisma', 'Redis'];
+const TOOLS = [
+  'React', 'Next.js', 'TypeScript', 'Node.js', 'Google Analytics', 
+  'Meta Ads', 'SEMrush', 'Ahrefs', 'HubSpot', 'PostgreSQL', 
+  'MongoDB', 'GraphQL', 'Docker', 'AWS', 'Figma', 'Git', 
+  'Tailwind', 'Mailchimp'
+];
 
 function SkillBar({ name, level, color, visible }: { name: string; level: number; color: string; visible: boolean }) {
   return (

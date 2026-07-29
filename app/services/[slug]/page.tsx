@@ -60,20 +60,41 @@ export default async function ServicePage(props: ServicePageProps) {
             </div>
 
             <div className={styles.ctaGroup}>
-              <a href="#contact" className="btn btn-primary">
+              <Link href="/#contact" className="btn btn-primary">
                 Book This Service
-              </a>
-              <a href="/#contact" className="btn btn-outline">
+              </Link>
+              <Link href="/#contact" className="btn btn-outline">
                 Contact Sales
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className={styles.details}>
             <div className={styles.content}>
               <h2>What You Get</h2>
-              <p>{service.content.trim()}</p>
+              {service.content
+                .trim()
+                .split("\n\n")
+                .map((paragraph, i) => (
+                  <p key={i} className={styles.paragraph}>
+                    {paragraph.trim()}
+                  </p>
+                ))}
             </div>
+
+            {service.highlights && service.highlights.length > 0 && (
+              <div className={styles.highlightsSection}>
+                <h2 className={styles.highlightsHeader}>Key Solutions & Deliverables</h2>
+                <div className={styles.highlightsGrid}>
+                  {service.highlights.map((h, i) => (
+                    <div key={i} className={styles.highlightCard}>
+                      <h3 className={styles.highlightTitle}>{h.title}</h3>
+                      <p className={styles.highlightDesc}>{h.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>

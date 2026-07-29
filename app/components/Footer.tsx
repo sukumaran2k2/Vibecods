@@ -12,6 +12,7 @@ const LINKS = {
     { label: 'Contact',      href: '#contact' },
   ],
   'Services': [
+    { label: 'Digital Marketing',  href: '#services' },
     { label: 'Web Development',   href: '#services' },
     { label: 'UI/UX Design',      href: '#services' },
     { label: 'E-Commerce',        href: '#services' },

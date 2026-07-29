@@ -93,10 +93,60 @@
   color: var(--color-text);
 }
 
-.content p {
+.content p.paragraph {
   color: var(--color-text-muted);
   line-height: 1.8;
   font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.content p.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.highlightsSection {
+  max-width: 760px;
+}
+
+.highlightsHeader {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.highlightCard {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.highlightCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.highlightTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.highlightDesc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {
@@ -110,5 +160,9 @@
 
   .ctaGroup {
     flex-direction: column;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: 1fr;
   }
 }
