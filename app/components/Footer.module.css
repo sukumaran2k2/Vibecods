@@ -23,8 +23,13 @@
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  align-items: center;
+}
+
+.footerLogo {
+  height: auto;
+  width: 140px;
+  object-fit: contain;
 }
 
 .wordmarkText {

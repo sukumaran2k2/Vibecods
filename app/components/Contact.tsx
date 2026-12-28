@@ -93,10 +93,12 @@ export default function Contact() {
                 </select>
                 <select name="budget" className={styles.input} value={form.budget} onChange={handleChange}>
                   <option value="">Budget</option>
-                  <option value="<5k">Under $5k</option>
-                  <option value="5k-15k">$5k – $15k</option>
-                  <option value="15k-50k">$15k – $50k</option>
-                  <option value="50k+">$50k+</option>
+                  <option value="15k">₹15,000</option>
+                  <option value="15k-25k">₹15,000 – ₹25,000</option>
+                  <option value="25k-40k">₹25,000 – ₹40,000</option>
+                  <option value="40k-70k">₹40,000 – ₹70,000</option>
+                  <option value="70k+">₹70,000+</option>
+                  <option value="discuss">Let's discuss</option>
                 </select>
               </div>
               <textarea name="message" className={`${styles.input} ${styles.textarea}`} placeholder="Tell me about the project…" rows={4} value={form.message} onChange={handleChange} required />

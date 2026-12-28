@@ -21,8 +21,8 @@ export default function Hero() {
         <div className={styles.secondary}>
           <p className={styles.lede}>
             Vibecods is a full‑stack web studio based in Chennai.
-            We work end‑to‑end in the Next.js stack — from the typography on the
-            page to the API routes and data behind it. Currently taking on new
+            We work end‑to‑end — from the typography on the page to the
+            API routes and data behind it. Currently taking on new
             client projects: small, well‑scoped, and done properly.
           </p>
 
@@ -42,10 +42,10 @@ export default function Hero() {
         <div className={styles.currentlyRow}>
           <span className={styles.currentlyLabel}>Currently</span>
           <p className={styles.currentlyText}>
-            Available for new client projects in <em>Next.js 16</em> and the
-            React ecosystem · building marketing sites, product UIs, and
-            full‑stack web apps end‑to‑end · taking a small number of
-            engagements at once so each one gets real attention.
+            Available for new client projects · building marketing sites,
+            product UIs, and full‑stack web apps end‑to‑end · taking a
+            small number of engagements at once so each one gets real
+            attention.
           </p>
         </div>
       </div>

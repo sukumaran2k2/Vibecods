@@ -1,5 +1,6 @@
 import styles from './Footer.module.css';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const NAV_LINKS = [
   { label: 'About',       href: '#about' },
@@ -35,8 +36,13 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <Link href="/" className={styles.wordmark} aria-label="Vibecods — Home">
-              <span className={styles.wordmarkText}>Vibecods</span>
-              <span className={styles.wordmarkDot} aria-hidden="true" />
+              <Image
+                src="/vibecods-logo.png"
+                alt="Vibecods"
+                width={140}
+                height={36}
+                className={styles.footerLogo}
+              />
             </Link>
             <p className={styles.tagline}>
               A full‑stack web studio based in Chennai.
