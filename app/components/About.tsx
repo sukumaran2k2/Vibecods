@@ -1,139 +1,118 @@
-"use client";
-
-import { useRef, useEffect } from "react";
 import styles from "./About.module.css";
 
-const HIGHLIGHTS = [
+const PRINCIPLES = [
   {
-    emoji: "🤖",
-    title: "AI-Powered Workflow",
-    desc: "Leveraging cutting-edge AI tools to write code faster, smarter, and with fewer bugs.",
+    index: "01",
+    title: "Craft over ceremony",
+    desc: "I spend my time on the details users actually feel — typography, motion, state — not on process theatre or status meetings.",
   },
   {
-    emoji: "⚡",
-    title: "Vibe Coding",
-    desc: "We don't post just build software; we orchestrate AI to craft digital experiences that feel right.",
+    index: "02",
+    title: "Small scope, finished well",
+    desc: "I'd rather ship one careful thing than three half‑done ones. Engagements are scoped tight so they actually land.",
   },
   {
-    emoji: "✨",
-    title: "Modern Stack",
-    desc: "Next.js, React, and TypeScript for blazing fast, SEO-optimized, and scalable web apps.",
+    index: "03",
+    title: "Modern, boring defaults",
+    desc: "Next.js, TypeScript, and the React ecosystem. Deployed to the edge, instrumented when it matters. No speculative architecture.",
   },
   {
-    emoji: "🚀",
-    title: "Rapid Delivery",
-    desc: "Transforming your ideas into production-ready products at unprecedented speeds.",
+    index: "04",
+    title: "Written to be read",
+    desc: "The codebase is part of the product. You get a repository your future engineers will open without quietly resenting the person who wrote it.",
   },
 ];
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          sectionRef.current?.classList.add(styles.visible);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       className={`section ${styles.about}`}
       id="about"
-      ref={sectionRef}
-      aria-label="About us"
+      aria-label="About"
     >
       <div className="container">
+        <div className={styles.header}>
+          <span className="eyebrow">About / Studio of one</span>
+          <h2 className={styles.title}>
+            An independent full‑stack practice with a preference for
+            <em> considered, long‑lived software.</em>
+          </h2>
+        </div>
+
         <div className={styles.grid}>
-          {/* Left – Experience Card */}
-          <div className={styles.leftSide}>
-            <div
-              className={`${styles.experienceCard} ${styles.animItem} ${styles.animItem1}`}
-            >
-              <div className={styles.expBig}>✦</div>
-              <div className={styles.expLabel}>The Vibecods Edge</div>
-              <div className={styles.expDivider} />
-              <div className={styles.expCompany}>
-                <strong>Next-Gen Development</strong>
-                <span>Powered by AI</span>
-                <span className={styles.expDate}>Future-Proof</span>
+          <aside className={styles.left}>
+            <div className={styles.card}>
+              <div className={styles.cardHead}>
+                <span className={styles.cardLabel}>Index</span>
+                <span className={styles.cardMeta}>MMXXVI</span>
               </div>
-              <div className={styles.expDivider} />
-              <div className={styles.expTechStack}>
-                {[
-                  "AI Automation",
-                  "Next.js",
-                  "TypeScript",
-                  "Vibe Coding",
-                  "Modern UI",
-                  "Scale",
-                ].map((t) => (
-                  <span key={t} className={styles.techPill}>
-                    {t}
-                  </span>
-                ))}
+
+              <dl className={styles.facts}>
+                <div className={styles.fact}>
+                  <dt>Name</dt>
+                  <dd>Sukumaran S.</dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Discipline</dt>
+                  <dd>Full‑stack web development</dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Based</dt>
+                  <dd>Chennai, India (IST +05:30)</dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Stack</dt>
+                  <dd>Next.js · React · TypeScript · Node.js · MongoDB</dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Serves</dt>
+                  <dd>Founders, agencies, and product teams worldwide</dd>
+                </div>
+                <div className={styles.fact}>
+                  <dt>Status</dt>
+                  <dd>Taking new client projects</dd>
+                </div>
+              </dl>
+
+              <div className={styles.cardFoot}>
+                <a href="#contact" className={styles.cardLink}>
+                  Start a project &rarr;
+                </a>
               </div>
             </div>
-            <div className={styles.glowCircle} aria-hidden="true" />
-          </div>
+          </aside>
 
-          {/* Right – Content */}
-          <div className={styles.rightSide}>
-            <div
-              className={`${styles.fadeUp} ${styles.animItem} ${styles.animItem2}`}
-            >
-              <div className="section-tag">👋 Who We Are</div>
-              <h2 className="section-title font-display">
-                Welcome to the Future of
-                <br />
-                <span className="text-gradient">Vibe Coding</span>
-              </h2>
-              <p className={styles.bio}>
-                At <strong>Vibecods</strong>, we aren&apos;t your typical developers. We are a modern collective focused on <strong>vibe coding</strong>—a philosophy where we blend human creativity with the immense power of <strong>modern AI tools</strong>.
-              </p>
-              <p className={styles.bio}>
-                We ditch the outdated, slow paradigms of traditional development. By leveraging advanced AI assistants, intelligent code generation, and a modern tech stack, we build stunning web applications faster, smarter, and with a distinct vibe that stands out from the crowd.
-              </p>
-            </div>
+          <div className={styles.right}>
+            <figure className={styles.plate}>
+              <div className={styles.plateImage} role="img" aria-label="A hand writing notes in a notebook by a plant and warm window light" />
+              <figcaption className={styles.plateCaption}>
+                <span className={styles.plateMark}>Fig. 01</span>
+                <span>Every project begins on paper, before a single file is opened.</span>
+              </figcaption>
+            </figure>
 
-            <div
-              className={`${styles.highlights} ${styles.animItem} ${styles.animItem3}`}
-            >
-              {HIGHLIGHTS.map(({ emoji, title, desc }) => (
-                <div key={title} className={styles.highlightItem}>
-                  <div className={styles.highlightIcon}>{emoji}</div>
+            <p className={styles.lede}>
+              I started building for the web because I liked the idea of making
+              small, well‑made things that stay on the internet for years. This
+              site is where I take on client projects that share that bias.
+            </p>
+            <p className={styles.body}>
+              Below is a selection of recent work. I partner with founders,
+              agencies, and in‑house teams on marketing sites, product UIs, and
+              full‑stack web apps — short, focused engagements where craft is
+              the point, not the afterthought.
+            </p>
+
+            <div className={styles.principles}>
+              {PRINCIPLES.map(({ index, title, desc }) => (
+                <div key={index} className={styles.principle}>
+                  <span className={styles.principleIdx}>{index}</span>
                   <div>
-                    <h3 className={styles.highlightTitle}>{title}</h3>
-                    <p className={styles.highlightDesc}>{desc}</p>
+                    <h3 className={styles.principleTitle}>{title}</h3>
+                    <p className={styles.principleDesc}>{desc}</p>
                   </div>
                 </div>
               ))}
-            </div>
-
-            <div
-              className={`${styles.ctaRow} ${styles.animItem} ${styles.animItem4}`}
-            >
-              <a
-                href="#contact"
-                className="btn btn-primary"
-                id="about-hire-btn"
-              >
-                Start a Project
-              </a>
-              <a
-                href="#projects"
-                className="btn btn-outline"
-                id="about-projects-btn"
-              >
-                View Our Work
-              </a>
             </div>
           </div>
         </div>

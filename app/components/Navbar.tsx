@@ -4,15 +4,14 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
-import Image from "next/image";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#blog", label: "Blog" },
-  { href: "#testimonials", label: "Testimonials" },
+  { href: "#projects", label: "Work" },
+  { href: "#skills", label: "Toolkit" },
+  { href: "#testimonials", label: "Process" },
+  { href: "#blog", label: "Journal" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -22,15 +21,15 @@ export default function Navbar() {
   const [activeLink, setActiveLink] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // close menu on resize
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 768) setMenuOpen(false);
+      if (window.innerWidth > 980) setMenuOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -45,11 +44,8 @@ export default function Navbar() {
     event.preventDefault();
     setActiveLink(href);
     setMenuOpen(false);
-
     const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -67,31 +63,28 @@ export default function Navbar() {
       aria-label="Main navigation"
     >
       <div className={`container ${styles.inner}`}>
-        {/* Logo */}
         <Link
           href="/"
           className={styles.logo}
-          aria-label="vibecods – Home"
+          aria-label="Vibecods — Home"
           onClick={handleLogoClick}
         >
-          <Image
+          <img
             src="/VibecodsLogo.svg"
-            alt="Vibecods Logo"
-            width={180}
-            height={46}
+            alt="Vibecods"
             className={styles.logoImage}
-            priority
+            width={120}
+            height={30}
           />
         </Link>
 
-        {/* Desktop Links */}
         <ul className={styles.links} role="list">
           {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
               <a
                 href={href}
                 className={`${styles.link} ${activeLink === href ? styles.active : ""}`}
-                onClick={(event) => handleNavClick(event, href)}
+                onClick={(e) => handleNavClick(e, href)}
               >
                 {label}
                 <span className={styles.linkUnderline} />
@@ -100,13 +93,10 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
         <div className={styles.actions}>
           <a href="#contact" className="btn btn-primary" id="nav-hire-btn">
-            Hire Us
+            Say hello
           </a>
-
-          {/* Mobile hamburger */}
           <button
             className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -121,7 +111,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <div
         className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ""}`}
         aria-hidden={!menuOpen}
@@ -132,7 +121,7 @@ export default function Navbar() {
               <a
                 href={href}
                 className={styles.mobileLink}
-                onClick={(event) => handleNavClick(event, href)}
+                onClick={(e) => handleNavClick(e, href)}
               >
                 {label}
               </a>
@@ -144,7 +133,7 @@ export default function Navbar() {
               className={`btn btn-primary ${styles.mobileCta}`}
               onClick={() => setMenuOpen(false)}
             >
-              Hire Us
+              Say hello
             </a>
           </li>
         </ul>

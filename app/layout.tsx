@@ -3,39 +3,37 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Vibecods | Premier Vibe Coding & AI Web Development Agency',
-    template: '%s | Vibecods AI Web Agency',
+    default: 'Vibecods — Independent full-stack web development studio',
+    template: '%s · Vibecods',
   },
   description:
-    'Vibecods is a top-tier web development agency specializing in Vibe Coding and AI-driven development. We build lightning-fast, modern, and scalable Next.js and React applications.',
+    'Vibecods is an independent full-stack web development practice by Sukumaran S., based in Chennai, India. Marketing sites, product UIs, and Next.js web apps for founders, agencies, and product teams. Currently taking new client projects.',
   keywords: [
-    'Vibe Coding',
-    'Vibe Coding Agency',
-    'AI Web Development',
-    'AI Coding Agency',
-    'Next.js Agency',
-    'React Development Agency',
-    'Modern Web Development',
-    'Hire Vibe Coders',
-    'AI-powered Developers',
-    'Top Web Development Agency',
+    'independent web development studio',
+    'freelance Next.js developer',
+    'React full-stack developer',
+    'full-stack developer Chennai',
+    'web development India',
+    'Next.js agency',
+    'TypeScript developer',
+    'Sukumaran',
     'Vibecods',
   ],
-  authors: [{ name: 'Vibecods Team' }],
-  creator: 'Vibecods',
+  authors: [{ name: 'Sukumaran S.' }],
+  creator: 'Sukumaran S.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'Vibecods AI Web Development',
-    title: 'Vibecods | Premier Vibe Coding & AI Web Development Agency',
+    siteName: 'Vibecods',
+    title: 'Vibecods — Independent full-stack web development studio',
     description:
-      'The leading agency for Vibe Coding and AI-driven web development. We deliver robust Next.js and React products faster than ever before.',
+      'An independent full-stack practice building considered marketing sites, product UIs, and Next.js web apps. Currently taking new client projects.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vibecods | AI-Powered Vibe Coding Agency',
+    title: 'Vibecods — Independent full-stack studio',
     description:
-      'We combine human intuition with advanced AI models to build modern, lightning-fast web applications.',
+      'Marketing sites, product UIs, and Next.js web apps, built end-to-end. Based in Chennai, working worldwide. Currently taking new client projects.',
   },
   robots: {
     index: true,

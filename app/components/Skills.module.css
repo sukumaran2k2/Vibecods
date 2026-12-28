@@ -1,174 +1,136 @@
 .skills {
-  background: var(--color-bg-2);
+  background: var(--color-bg);
   position: relative;
 }
 
-.skills::before {
-  content: '';
-  position: absolute;
-  bottom: -100px;
-  left: -100px;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(245,158,11,0.07) 0%, transparent 70%);
-  pointer-events: none;
-  filter: blur(40px);
-}
-
-.categoriesGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-/* ── Category Card ── */
-.categoryCard {
-  background: #ffffff;
-  border: 1px solid rgba(0,0,0,0.08);
-  border-radius: 1.25rem;
-  padding: 1.75rem;
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-}
-
-.categoryCard.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.categoryCard:nth-child(1) { transition-delay: 0.1s; }
-.categoryCard:nth-child(2) { transition-delay: 0.2s; }
-.categoryCard:nth-child(3) { transition-delay: 0.3s; }
-.categoryCard:nth-child(4) { transition-delay: 0.4s; }
-
-.categoryCard:hover {
-  border-color: rgba(245,158,11,0.35);
-  box-shadow: 0 8px 30px rgba(245,158,11,0.12), 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.categoryHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(0,0,0,0.07);
-}
-
-.categoryIcon { font-size: 1.5rem; }
-
-.categoryLabel {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-/* ── Skills List ── */
-.skillsList {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.skillItem {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.skillMeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.skillName {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.skillLevel {
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-family: var(--font-display);
-}
-
-.skillTrack {
-  height: 6px;
-  background: rgba(0,0,0,0.07);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.skillFill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 1.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 1.4s ease;
-}
-
-/* ── Tools / Marquee ── */
-.toolsSection {
+.header {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  align-items: center;
+  max-width: 760px;
+  margin-bottom: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.toolsHeading {
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--color-text);
+  font-variation-settings: 'opsz' 144;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.sub {
   color: var(--color-text-muted);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+/* Grid of capability groups */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem 0 0;
+  border-top: 1px solid var(--color-text);
+  animation: fade-up 0.7s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.groupIdx {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+  margin-right: 0.6rem;
+  vertical-align: 2px;
+}
+
+.groupLabel {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  display: inline;
+  font-variation-settings: 'opsz' 48;
+}
+
+.groupNote {
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.marqueeWrapper {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-  mask: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-}
-
-.marquee {
+.items {
   display: flex;
-  gap: 0.75rem;
-  width: max-content;
-  animation: marquee-scroll 25s linear infinite;
+  flex-direction: column;
 }
 
-.marquee:hover { animation-play-state: paused; }
-
-.toolChip {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  background: rgba(245,158,11,0.08);
-  border: 1px solid rgba(245,158,11,0.22);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-  transition: all 0.2s ease;
+.item {
+  padding: 0.65rem 0;
+  font-size: 0.92rem;
+  color: var(--color-text);
+  border-bottom: 1px dashed var(--color-border);
+  transition: color var(--duration-1) var(--ease), padding-left var(--duration-1) var(--ease);
   cursor: default;
 }
 
-.toolChip:hover {
-  color: var(--color-primary-dark);
-  border-color: rgba(245,158,11,0.5);
-  background: rgba(245,158,11,0.15);
+.item:last-child { border-bottom: none; }
+
+.item:hover {
+  color: var(--color-accent);
+  padding-left: 0.4rem;
+  font-style: italic;
+  font-family: var(--font-serif);
 }
 
-/* ── Responsive ── */
-@media (max-width: 1200px) {
-  .categoriesGrid { grid-template-columns: 1fr 1fr; }
+.coda {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 820px;
 }
 
-@media (max-width: 640px) {
-  .categoriesGrid { grid-template-columns: 1fr; }
+.codaInline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-text);
+  font-variation-settings: 'opsz' 48;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+}
+
+@media (max-width: 580px) {
+  .grid { grid-template-columns: 1fr; gap: 2.5rem; }
 }

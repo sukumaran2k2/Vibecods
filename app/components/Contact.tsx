@@ -14,6 +14,15 @@ const SERVICES_OPTIONS = [
   'Other',
 ];
 
+// TODO: replace the email value+href with your real address before deploying.
+// The GitHub and Telegram handles below are already yours (from the repo URL
+// and the original data file). Change them if you want a different public one.
+const CONTACT_ITEMS = [
+  { label: 'Email',    value: 'your@email.com — replace me',  href: 'mailto:your@email.com' },
+  { label: 'GitHub',   value: 'github.com/sukumaran2k2',       href: 'https://github.com/sukumaran2k2' },
+  { label: 'Telegram', value: '@vibecods',                     href: 'https://t.me/webifydev' },
+];
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', service: '', budget: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -24,97 +33,93 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    setStatus("sending");
-
+    setStatus('sending');
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-
-      if (!response.ok) {
-        throw new Error("Failed");
-      }
-
-      setStatus("sent");
-
+      if (!response.ok) throw new Error('Failed');
+      setStatus('sent');
       formRef.current?.reset();
-
-      setForm({
-        name: "",
-        email: "",
-        service: "",
-        budget: "",
-        message: "",
-      });
-
+      setForm({ name: '', email: '', service: '', budget: '', message: '' });
     } catch (error) {
       console.error(error);
-      setStatus("error");
+      setStatus('error');
     }
   };
 
-  const CONTACT_ITEMS = [
-    { icon: '📧', label: 'Email',    value: 'vibecods@vibecods.com',    href: 'mailto:vibecods@vibecods.com' },
-    { icon: '💬', label: 'Telegram', value: '@vibecods',          href: 'https://t.me/webifydev' },
-    { icon: '🌐', label: 'LinkedIn', value: 'linkedin.com/in/vibecods', href: '#' },
-  ];
-
   return (
-    <section className="section" id="contact" aria-label="Contact form">
+    <section className={`section ${styles.contact}`} id="contact" aria-label="Contact form">
       <div className="container">
-        <div className="section-header-center">
-          <div className="section-tag">📩 Get In Touch</div>
-          <h2 className="section-title font-display">
-            Let&apos;s Build Something <span className="text-gradient">Great</span>
+        <div className={styles.header}>
+          <span className="eyebrow">Contact / Say hello</span>
+          <h2 className={styles.title}>
+            Tell me about the <em>work</em>, or just say hi.<br />
+            I usually reply within a day.
           </h2>
-          <p className="section-subtitle">
-            Have a project in mind? I&apos;m currently available for freelance work. Let&apos;s make it happen.
-          </p>
         </div>
 
         <div className={styles.layout}>
-          {/* Left – Info */}
-          <aside className={styles.infoSide} aria-label="Contact information">
-            <div className={styles.infoCard}>
-              <h3 className={styles.infoTitle}>Ready to start?</h3>
+          <aside className={styles.info} aria-label="Contact information">
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Based</span>
               <p className={styles.infoText}>
-                I typically respond within <strong>24 hours</strong>. Tell me about your project
-                and let&apos;s figure out how I can help.
+                Chennai, India<br />
+                IST (UTC +05:30) — happy to overlap on other timezones.
               </p>
+            </div>
 
-              <div className={styles.contactItems}>
-                {CONTACT_ITEMS.map(({ icon, label, value, href }) => (
-                  <a key={label} href={href} className={styles.contactItem} id={`contact-${label.toLowerCase()}`}>
-                    <div className={styles.contactIcon}>{icon}</div>
-                    <div>
-                      <div className={styles.contactLabel}>{label}</div>
-                      <div className={styles.contactValue}>{value}</div>
-                    </div>
-                  </a>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Channels</span>
+              <ul className={styles.channelList}>
+                {CONTACT_ITEMS.map(({ label, value, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      className={styles.channel}
+                      id={`contact-${label.toLowerCase()}`}
+                    >
+                      <span className={styles.channelLabel}>{label}</span>
+                      <span className={styles.channelValue}>{value}</span>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
+            </div>
 
-              <div className={styles.availability}>
-                <div className={styles.availDot} aria-hidden="true" />
-                <span>Available for new projects</span>
-              </div>
+            <div className={styles.infoBlock}>
+              <span className={styles.infoLabel}>Open for</span>
+              <p className={styles.infoText}>
+                <span className={styles.availDot} aria-hidden="true" />
+                New client projects — marketing sites, product UIs, full‑stack web apps.
+              </p>
+            </div>
+
+            <div className={styles.infoFooter}>
+              <p className={styles.infoFooterText}>
+                Short and specific is best — the project, roughly what it needs,
+                and anything I should know. If you're not sure it's a fit, send
+                a few lines anyway and we'll figure it out.
+              </p>
             </div>
           </aside>
 
-          {/* Right – Form */}
           <div className={styles.formSide}>
             {status === 'sent' ? (
-              <div className={styles.successMsg} role="alert">
-                <div className={styles.successIcon}>🎉</div>
-                <h3>Message Sent!</h3>
-                <p>Thanks for reaching out. I&apos;ll get back to you within 24 hours.</p>
-                <button className="btn btn-outline" onClick={() => setStatus('idle')} id="contact-send-another">
-                  Send Another Message
+              <div className={styles.success} role="alert">
+                <div className={styles.successMark}>
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"/>
+                  </svg>
+                </div>
+                <h3 className={styles.successTitle}>Message received.</h3>
+                <p className={styles.successText}>
+                  Thanks for reaching out. You'll hear back from me within a day.
+                </p>
+                <button className="btn btn-ghost" onClick={() => setStatus('idle')} id="contact-send-another">
+                  Send another
                 </button>
               </div>
             ) : (
@@ -125,15 +130,17 @@ export default function Contact() {
                 aria-label="Contact form"
                 noValidate
               >
-                <div className={styles.formRow}>
+                <div className={styles.row}>
                   <div className={styles.field}>
-                    <label htmlFor="contact-name" className={styles.label}>Your Name *</label>
+                    <label htmlFor="contact-name" className={styles.label}>
+                      <span className={styles.num}>01</span> Name
+                    </label>
                     <input
                       id="contact-name"
                       name="name"
                       type="text"
                       className={styles.input}
-                      placeholder="John Doe"
+                      placeholder="How should we address you"
                       value={form.name}
                       onChange={handleChange}
                       required
@@ -141,13 +148,15 @@ export default function Contact() {
                     />
                   </div>
                   <div className={styles.field}>
-                    <label htmlFor="contact-email" className={styles.label}>Email Address *</label>
+                    <label htmlFor="contact-email" className={styles.label}>
+                      <span className={styles.num}>02</span> Email
+                    </label>
                     <input
                       id="contact-email"
                       name="email"
                       type="email"
                       className={styles.input}
-                      placeholder="john@example.com"
+                      placeholder="where we should reply"
                       value={form.email}
                       onChange={handleChange}
                       required
@@ -156,9 +165,11 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className={styles.formRow}>
+                <div className={styles.row}>
                   <div className={styles.field}>
-                    <label htmlFor="contact-service" className={styles.label}>Service Needed</label>
+                    <label htmlFor="contact-service" className={styles.label}>
+                      <span className={styles.num}>03</span> Engagement type
+                    </label>
                     <select
                       id="contact-service"
                       name="service"
@@ -166,14 +177,16 @@ export default function Contact() {
                       value={form.service}
                       onChange={handleChange}
                     >
-                      <option value="">Select a service…</option>
+                      <option value="">Select</option>
                       {SERVICES_OPTIONS.map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                   <div className={styles.field}>
-                    <label htmlFor="contact-budget" className={styles.label}>Budget Range</label>
+                    <label htmlFor="contact-budget" className={styles.label}>
+                      <span className={styles.num}>04</span> Budget
+                    </label>
                     <select
                       id="contact-budget"
                       name="budget"
@@ -181,22 +194,24 @@ export default function Contact() {
                       value={form.budget}
                       onChange={handleChange}
                     >
-                      <option value="">Select budget…</option>
-                      <option value="<1k">Under $1,000</option>
-                      <option value="1k-5k">$1,000 – $5,000</option>
-                      <option value="5k-10k">$5,000 – $10,000</option>
-                      <option value="10k+">$10,000+</option>
+                      <option value="">Select</option>
+                      <option value="<5k">Under $5,000</option>
+                      <option value="5k-15k">$5,000 – $15,000</option>
+                      <option value="15k-50k">$15,000 – $50,000</option>
+                      <option value="50k+">$50,000+</option>
                     </select>
                   </div>
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="contact-message" className={styles.label}>Project Details *</label>
+                  <label htmlFor="contact-message" className={styles.label}>
+                    <span className={styles.num}>05</span> Your message
+                  </label>
                   <textarea
                     id="contact-message"
                     name="message"
                     className={`${styles.input} ${styles.textarea}`}
-                    placeholder="Tell me about your project — goals, timeline, and any key requirements…"
+                    placeholder="A sentence or ten. What you're building, who it's for, and what you'd want help with."
                     rows={5}
                     value={form.message}
                     onChange={handleChange}
@@ -204,24 +219,31 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className={`btn btn-primary btn-lg ${styles.submitBtn}`}
-                  id="contact-submit-btn"
-                  disabled={status === 'sending'}
-                >
-                  {status === 'sending' ? (
-                    <>
-                      <span className={styles.sendingDots} aria-hidden="true" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                    </>
-                  )}
-                </button>
+                <div className={styles.submitRow}>
+                  <p className={styles.consent}>
+                    I'll only use this to reply. No newsletter, no third parties.
+                  </p>
+                  <button
+                    type="submit"
+                    className={`btn btn-primary btn-lg ${styles.submitBtn}`}
+                    id="contact-submit-btn"
+                    disabled={status === 'sending'}
+                  >
+                    {status === 'sending' ? 'Sending…' : (
+                      <>
+                        Send message
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+                        </svg>
+                      </>
+                    )}
+                  </button>
+                </div>
+                {status === 'error' && (
+                  <p className={styles.errorMsg}>
+                    Something failed on my end. You can also reach me via GitHub.
+                  </p>
+                )}
               </form>
             )}
           </div>
