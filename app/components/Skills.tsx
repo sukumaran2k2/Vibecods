@@ -73,21 +73,22 @@ export default function Skills() {
           {CAPABILITIES.map(({ label, note, items }, idx) => (
             <div
               key={label}
-              className={styles.group}
+              className={styles.card}
               style={{ ["--i" as string]: idx }}
             >
-              <header className={styles.groupHead}>
-                <div>
-                  <span className={styles.groupIdx}>0{idx + 1}</span>
-                  <h3 className={styles.groupLabel}>{label}</h3>
+              <span className={styles.cardNum}>0{idx + 1}</span>
+              <div className={styles.cardContent}>
+                <div className={styles.cardTop}>
+                  <h3 className={styles.cardLabel}>{label}</h3>
+                  <span className={styles.cardNote}>{note}</span>
                 </div>
-                <span className={styles.groupNote}>{note}</span>
-              </header>
-              <ul className={styles.items}>
-                {items.map((item) => (
-                  <li key={item} className={styles.item}>{item}</li>
-                ))}
-              </ul>
+                <div className={styles.cardRule} />
+                <ul className={styles.pills}>
+                  {items.map((item) => (
+                    <li key={item} className={styles.pill}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

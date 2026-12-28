@@ -66,7 +66,7 @@ export default function Services() {
       <div className="container">
         <div className={styles.header}>
           <div className={styles.headerLeft}>
-            <span className="eyebrow">Services / Where I can help</span>
+            <span className={`eyebrow ${styles.eyebrow}`}>Services / Where I can help</span>
             <h2 className={styles.title}>
               What I'm set up to <em>work on</em>.
             </h2>

@@ -20,13 +20,13 @@
   background:
     linear-gradient(
       100deg,
-      rgba(247, 245, 240, 0.95) 0%,
-      rgba(247, 245, 240, 0.75) 25%,
-      rgba(247, 245, 240, 0.30) 50%,
-      rgba(247, 245, 240, 0.08) 75%,
-      rgba(247, 245, 240, 0) 100%
+      color-mix(in srgb, var(--color-bg) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-bg) 30%, transparent) 50%,
+      color-mix(in srgb, var(--color-bg) 8%, transparent) 75%,
+      transparent 100%
     ),
-    url('/hero-photo.jpg');
+    url('/hero-bg.png');
   background-size: cover, cover;
   background-position: center, 70% 55%;
   background-repeat: no-repeat;
@@ -55,11 +55,11 @@
     background:
       linear-gradient(
         180deg,
-        rgba(247, 245, 240, 0.9) 0%,
-        rgba(247, 245, 240, 0.6) 55%,
-        rgba(247, 245, 240, 0.25) 100%
+        color-mix(in srgb, var(--color-bg) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg) 60%, transparent) 55%,
+        color-mix(in srgb, var(--color-bg) 25%, transparent) 100%
       ),
-      url('/hero-photo.jpg');
+      url('/hero-bg.png');
     background-size: cover, cover;
     background-position: center, center;
     background-repeat: no-repeat;
