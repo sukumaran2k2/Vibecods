@@ -2,8 +2,8 @@
   position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  padding-top: 5rem;
+  align-items: flex-start;
+  padding-top: clamp(7rem, 14vh, 9rem);
   padding-bottom: 2.5rem;
   background: var(--color-bg);
   overflow: hidden;
@@ -148,11 +148,11 @@
 
 /* ── Secondary block (lede + CTAs) ── */
 .secondary {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 2.5rem;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   padding-top: 0.5rem;
+  max-width: 540px;
 }
 
 .lede {
@@ -207,8 +207,7 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .hero { padding-top: 6rem; padding-bottom: 3rem; min-height: auto; }
-  .secondary { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { padding-top: clamp(5.5rem, 12vh, 7rem); padding-bottom: 3rem; min-height: auto; }
   .currentlyRow { grid-template-columns: 1fr; gap: 0.75rem; }
 }
 

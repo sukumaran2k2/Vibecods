@@ -72,7 +72,7 @@ export default function Navbar() {
           onClick={handleLogoClick}
         >
           <img
-            src="/vibecods-logo.png"
+            src={theme === "dark" ? "/vibecods-logo-dark.png" : "/vibecods-logo.png"}
             alt="Vibecods"
             className={styles.logoImage}
           />

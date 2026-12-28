@@ -7,21 +7,21 @@ export default function Hero() {
         <div className={styles.topRow}>
           <span className={styles.eyebrow}>
             <span className={styles.statusDot} aria-hidden="true" />
-            Independent · Full‑stack developer
+            Vibecods · Full‑stack web studio
           </span>
           <span className={styles.meta}>Chennai, IN &nbsp;/&nbsp; Taking new projects</span>
         </div>
 
         <h1 className={styles.heading}>
-          I build the kind of <em>careful</em>,<br />
-          well‑made web products<br />
-          most teams never get to.
+          Web Development Studio<br />
+          in Chennai — <em>Websites</em><br />
+          &amp; Web Apps
         </h1>
 
         <div className={styles.secondary}>
           <p className={styles.lede}>
-            I'm Sukumaran, an independent full‑stack developer based in Chennai.
-            I work end‑to‑end in the Next.js stack — from the typography on the
+            Vibecods is a full‑stack web studio based in Chennai.
+            We work end‑to‑end in the Next.js stack — from the typography on the
             page to the API routes and data behind it. Currently taking on new
             client projects: small, well‑scoped, and done properly.
           </p>

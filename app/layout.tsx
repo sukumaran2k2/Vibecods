@@ -3,21 +3,21 @@ import './globals.css';
 import ThemeProvider from './components/ThemeProvider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vibecods.com'),
   title: {
-    default: 'Vibecods — Independent full-stack web development studio',
-    template: '%s · Vibecods',
+    default: 'Web Development Studio in Chennai | Vibecods',
+    template: '%s | Vibecods',
   },
   description:
-    'Vibecods is an independent full-stack web development practice by Sukumaran S., based in Chennai, India. Marketing sites, product UIs, and Next.js web apps for founders, agencies, and product teams. Currently taking new client projects.',
+    'Vibecods is a full-stack web studio based in Chennai. We build fast marketing websites, product interfaces and Next.js web apps. Currently taking new client projects.',
   keywords: [
-    'independent web development studio',
-    'freelance Next.js developer',
-    'React full-stack developer',
-    'full-stack developer Chennai',
+    'web development studio Chennai',
+    'Next.js development company',
+    'React full-stack studio',
+    'web development company Chennai',
     'web development India',
-    'Next.js agency',
+    'Next.js agency Chennai',
     'TypeScript developer',
-    'Sukumaran',
     'Vibecods',
   ],
   authors: [{ name: 'Sukumaran S.' }],
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Vibecods',
-    title: 'Vibecods — Independent full-stack web development studio',
+    title: 'Vibecods — Full-stack Web Development Studio in Chennai',
     description:
-      'An independent full-stack practice building considered marketing sites, product UIs, and Next.js web apps. Currently taking new client projects.',
+      'Vibecods is a full-stack web studio in Chennai building considered marketing sites, product UIs, and Next.js web apps. Currently taking new client projects.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vibecods — Independent full-stack studio',
+    title: 'Vibecods — Full-stack Web Studio, Chennai',
     description:
       'Marketing sites, product UIs, and Next.js web apps, built end-to-end. Based in Chennai, working worldwide. Currently taking new client projects.',
   },

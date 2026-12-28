@@ -12,19 +12,18 @@ const NAV_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { label: 'Web Development',     href: '#services' },
-  { label: 'UI/UX Design',        href: '#services' },
-  { label: 'E-Commerce',          href: '#services' },
-  { label: 'SEO Optimization',    href: '#services' },
-  { label: 'API Development',     href: '#services' },
-  { label: 'Maintenance',         href: '#services' },
+  { label: 'Web Development',  href: '/services/web-dev' },
+  { label: 'UI/UX Design',     href: '/services/ui-ux' },
+  { label: 'E-Commerce',       href: '/services/ecommerce' },
+  { label: 'SEO Optimization', href: '/services/seo' },
+  { label: 'API Development',  href: '/services/api' },
+  { label: 'Maintenance',      href: '/services/maintenance' },
 ];
 
 const SOCIALS = [
-  { label: 'GitHub',   href: '#' },
+  { label: 'GitHub',   href: 'https://github.com/sukumaran2k2' },
   { label: 'LinkedIn', href: '#' },
   { label: 'Twitter',  href: '#' },
-  { label: 'Dribbble', href: '#' },
 ];
 
 export default function Footer() {
@@ -40,7 +39,7 @@ export default function Footer() {
               <span className={styles.wordmarkDot} aria-hidden="true" />
             </Link>
             <p className={styles.tagline}>
-              An independent full‑stack practice by Sukumaran, based in Chennai.
+              A full‑stack web studio based in Chennai.
               Currently taking on new client projects.
             </p>
           </div>

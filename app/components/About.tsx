@@ -1,11 +1,5 @@
 import styles from "./About.module.css";
 
-const STATS = [
-  { value: "3+", label: "Years building for the web" },
-  { value: "20+", label: "Projects shipped" },
-  { value: "100%", label: "Client satisfaction" },
-];
-
 const PRINCIPLES = [
   {
     index: "01",
@@ -39,9 +33,9 @@ export default function About() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.topLeft}>
-            <span className="eyebrow">About / Studio of one</span>
+            <span className="eyebrow">About / Vibecods</span>
             <h2 className={styles.title}>
-              An independent full-stack practice with a preference for
+              A full‑stack web studio with a preference for
               <em> considered, long-lived software.</em>
             </h2>
           </div>
@@ -51,15 +45,6 @@ export default function About() {
             partner with founders, agencies, and in-house teams on marketing
             sites, product UIs, and full-stack web apps.
           </p>
-        </div>
-
-        <div className={styles.stats}>
-          {STATS.map(({ value, label }) => (
-            <div key={label} className={styles.stat}>
-              <span className={styles.statValue}>{value}</span>
-              <span className={styles.statLabel}>{label}</span>
-            </div>
-          ))}
         </div>
 
         <div className={styles.band}>

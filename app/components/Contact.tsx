@@ -56,7 +56,7 @@ export default function Contact() {
             I usually reply within a day. Short and specific is best.
           </p>
           <div className={styles.links}>
-            <a href="mailto:your@email.com" className={styles.chip} id="contact-email">
+            <a href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL}`} className={styles.chip} id="contact-email">
               <span className={styles.chipDot} />Email
             </a>
             <a href="https://github.com/sukumaran2k2" className={styles.chip} target="_blank" rel="noopener noreferrer" id="contact-github">

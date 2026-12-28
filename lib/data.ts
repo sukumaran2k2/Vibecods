@@ -22,10 +22,10 @@ export const PROJECTS: Project[] = [
     category: "E-Commerce",
     desc: "A fully responsive e-commerce frontend with product listings, cart management, and state managed via Redux. Built with TypeScript for type safety across every component.",
     content: `
-      Luke Fashion is a modern, blazing-fast e-commerce frontend designed to demonstrate the power of React and Redux in a scalable environment. 
+      Luke Fashion is a modern, blazing-fast e-commerce frontend designed to demonstrate the power of React and Redux in a scalable environment.
       It features a fully functional shopping cart, dynamic product filtering, and a seamless checkout simulation.
-      
-      We utilized CSS Modules for scoped styling, ensuring that component styles never leak, and TypeScript to enforce strict typing across our Redux store and component props.
+
+      CSS Modules keep component styles scoped and isolated; TypeScript enforces strict typing across the Redux store and component props.
     `,
     tech: ["React.js", "Redux", "TypeScript", "CSS Modules"],
     emoji: "👗",
@@ -42,10 +42,10 @@ export const PROJECTS: Project[] = [
     category: "Web App",
     desc: "A real estate platform for buying, selling, and renting properties. Features advanced search filters, property listings, and a modern, responsive interface.",
     content: `
-      Urban Nest redefines how users search for their dream homes. By leveraging Next.js server-side rendering, we ensured lightning-fast load times and perfect SEO out of the box. 
-      The advanced filtering system allows users to drill down by price, location, and amenities instantly.
-      
-      The UI is completely custom-built using Tailwind CSS, giving it a premium, modern feel that adapts perfectly to any device screen size.
+      Urban Nest redefines how users search for their dream homes. Next.js server-side rendering keeps load times fast and content crawlable from the start.
+      The advanced filtering system lets users drill down by price, location, and amenities instantly.
+
+      The UI is custom-built with Tailwind CSS — a premium, modern feel that adapts to any screen size.
     `,
     tech: ["React.js", "Next.js", "Tailwind CSS", "LocalStorage"],
     emoji: "🏠",
@@ -95,9 +95,9 @@ export const SERVICES: Service[] = [
     title: "Digital Marketing",
     desc: "Data-driven marketing campaigns, SEO/SEM management, content strategies, and growth engineering to scale your brand.",
     content: `
-      Empower your brand with data-backed digital marketing strategies designed to increase visibility, attract high-intent leads, and drive measurable revenue growth. Our Digital Marketing service bridges creative storytelling with deep performance analytics to craft end-to-end campaigns tailored to your specific audience.
-      
-      From Search Engine Marketing (SEM) and Pay-Per-Click (PPC) campaigns on Google and Social Media platforms to automated email marketing workflows, we manage every touchpoint of your sales funnel. We implement precise target positioning, continuous A/B testing on landing pages, and real-time conversion tracking so every ad dollar delivers maximum return on investment (ROI).
+      Data-backed digital marketing strategies to increase visibility, attract high-intent leads, and drive measurable growth. I bridge creative storytelling with performance analytics to craft end-to-end campaigns tailored to your specific audience.
+
+      From Search Engine Marketing (SEM) and Pay-Per-Click (PPC) on Google and social platforms to automated email workflows, I manage every touchpoint of the sales funnel — precise targeting, continuous A/B testing on landing pages, and real-time conversion tracking.
     `,
     features: [
       "PPC & Social Ads",
@@ -133,9 +133,9 @@ export const SERVICES: Service[] = [
     title: "Web Development",
     desc: "Full-stack web apps built with Next.js, React, and Node.js. Fast, scalable, and production-ready.",
     content: `
-      Build modern web applications with performance, reliability, and user experience in mind. Our Web Development service focuses on creating fast, accessible, and maintainable products.
-      
-      We provide end-to-end development including frontend architecture, backend APIs, database design, and deployment automation to ensure your app is ready for launch and growth.
+      Modern web applications built with performance, reliability, and user experience in mind. I focus on creating fast, accessible, and maintainable products that hold up after handoff.
+
+      End-to-end development: frontend architecture, backend APIs, database design, and deployment automation — so your app is production-ready and ready to grow.
     `,
     features: [
       "Next.js / React",
@@ -153,9 +153,9 @@ export const SERVICES: Service[] = [
     title: "UI/UX Design",
     desc: "Pixel-perfect interfaces that delight users. From wireframes to interactive prototypes.",
     content: `
-      Design experiences that are intuitive and beautiful. Our UI/UX service combines research, wireframing, visual design, and interaction patterns to create cohesive products.
-      
-      We prioritize usability, accessibility, and conversion to make sure every interface feels polished and performs across devices.
+      Intuitive, beautiful design experiences — built from research, wireframing, visual design, and interaction patterns that hold together as a cohesive product.
+
+      I prioritise usability, accessibility, and conversion so every interface feels polished and performs reliably across devices.
     `,
     features: [
       "Figma Design",
@@ -173,9 +173,9 @@ export const SERVICES: Service[] = [
     title: "E-Commerce",
     desc: "High-converting e-commerce stores with seamless checkout, inventory management, and analytics.",
     content: `
-      Launch a digital storefront designed for conversion. Our E-Commerce service builds custom shopping experiences that are secure, scalable, and optimized for purchase flow.
-      
-      We integrate payment processing, product management, customer workflows, and analytics to help you sell more with less friction.
+      A digital storefront designed for conversion — custom shopping experiences that are secure, scalable, and optimised for purchase flow.
+
+      I integrate payment processing, product management, customer workflows, and analytics so you can sell more with less friction.
     `,
     features: [
       "Shopify / WooCommerce",
@@ -193,9 +193,9 @@ export const SERVICES: Service[] = [
     title: "SEO Optimization",
     desc: "Boost your search rankings with technical SEO, Core Web Vitals optimization, and content strategy.",
     content: `
-      Improve search visibility and organic traffic with technical SEO and performance optimization. Our SEO service targets both speed and structure for better rankings.
-      
-      We focus on metadata, schema markup, page speed, and crawlability so your site appears more prominently in search results.
+      Better search visibility and organic traffic through technical SEO and performance optimisation — targeting both speed and structure.
+
+      I focus on metadata, schema markup, page speed, and crawlability so your site appears more prominently in search results.
     `,
     features: [
       "Core Web Vitals",
@@ -213,9 +213,9 @@ export const SERVICES: Service[] = [
     title: "API Development",
     desc: "Robust REST and GraphQL APIs with authentication, rate limiting, and comprehensive documentation.",
     content: `
-      Build dependable APIs that power your product. Our API Development service delivers scalable backend services with secure authentication and clean documentation.
-      
-      We support REST, GraphQL, and real-time endpoints so your app can connect to data safely and efficiently.
+      Dependable APIs that power your product — scalable backend services with secure authentication and clean documentation.
+
+      REST, GraphQL, and real-time endpoints so your app can connect to data safely and efficiently.
     `,
     features: ["REST & GraphQL", "JWT Auth", "Rate Limiting", "API Docs"],
     gradient:
@@ -228,9 +228,9 @@ export const SERVICES: Service[] = [
     title: "Maintenance & Support",
     desc: "Ongoing care for your product – updates, bug fixes, monitoring, and performance improvements.",
     content: `
-      Keep your product running smoothly over time with proactive maintenance and support. Our service includes monitoring, bug fixes, security updates, and performance tuning.
-      
-      We help teams stay secure and stable while continuously improving the experience for users.
+      Proactive maintenance and support to keep your product running smoothly — monitoring, bug fixes, security updates, and performance tuning.
+
+      I help you stay secure and stable while continuously improving the experience for users.
     `,
     features: [
       "24/7 Monitoring",
@@ -261,17 +261,17 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 1,
     slug: "the-vibecods-story",
-    title: "The Vibecods Story: From Friends to a Modern AI Agency",
+    title: "The Vibecods Story",
     excerpt:
-      "How a group of developers and digital marketers came together with a single mission: delivering lightning-fast, modern products powered by cutting-edge AI standards.",
+      "How Vibecods was built and what we mean by doing web projects properly.",
     content: `
-      Vibecods started as a simple conversation between friends who were frustrated with the slow, outdated paradigms of traditional web development. 
+      Vibecods started from a straightforward frustration: businesses needed fast, well-made websites, but most agencies delivered slow sites built on bloated templates — with no real transparency about who was doing the work or how.
 
-We saw a gap in the market: businesses needed blazing-fast, modern websites, but they were often stuck dealing with slow agencies that relied on bloated WordPress templates.
-      
-By combining our deep technical knowledge with our marketing expertise, we formed Vibecods. Our philosophy is simple: Vibe Coding. 
-     
-We use advanced AI tools to write boilerplate, squash bugs, and optimize code at unprecedented speeds, allowing our human developers to focus entirely on architecture, user experience, and the "vibe" of the final product.
+We're a full-stack web studio based in Chennai. We work end-to-end — from the typography on the page to the API routes and data behind it — and we take on a focused number of projects at once so each one gets real attention.
+
+The name comes from "vibe coding" — using AI tools deliberately and carefully to handle boilerplate and repetitive work, freeing us to focus on architecture, user experience, and the details that actually matter.
+
+What that means in practice: clear project scope, direct communication, and a maintainable handoff when the work is done.
     `,
     date: "May 15, 2026",
     readTime: "3 min read",
@@ -286,10 +286,10 @@ We use advanced AI tools to write boilerplate, squash bugs, and optimize code at
     excerpt:
       "A deep dive into the latest Next.js features, focusing on Edge rendering, enhanced routing, and how we use it to build lightning-fast experiences.",
     content: `
-      Next.js has revolutionized how we build React applications, and version 15 takes it to a whole new level. 
-      At Vibecods, performance isn't just a metric; it's a feature. We extensively utilize the new Edge runtime to execute middleware and server components closer to the user, drastically reducing latency.
-      
-      In this article, we explore our standard boilerplate, how we handle caching strategies with the new App Router, and why we believe Server Components are the definitive future of the web.
+      Next.js has changed how we build React applications, and version 15 takes performance and flexibility further than ever.
+      At Vibecods, performance is a feature, not a metric. I use the Edge runtime to run middleware and server components closer to the user, cutting latency significantly.
+
+      In this article I walk through caching strategies with the App Router, when to reach for Server Components, and the patterns I've settled on after building several production sites with the stack.
     `,
     date: "April 28, 2026",
     readTime: "7 min read",

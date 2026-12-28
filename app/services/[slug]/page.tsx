@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
@@ -6,6 +7,20 @@ import styles from "./ServiceDetail.module.css";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata(props: ServicePageProps): Promise<Metadata> {
+  const params = await props.params;
+  const service = SERVICES.find((s) => s.id === params.slug);
+  if (!service) return {};
+  return {
+    title: `${service.title} Services`,
+    description: service.desc,
+  };
+}
+
+export function generateStaticParams() {
+  return SERVICES.map((s) => ({ slug: s.id }));
 }
 
 export default async function ServicePage(props: ServicePageProps) {

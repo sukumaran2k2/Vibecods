@@ -1,143 +1,295 @@
-.testimonials {
+.process {
   background: var(--color-bg);
   position: relative;
 }
 
-/* Header */
+/* ── Header ── */
 .header {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 920px;
-  margin-bottom: 4rem;
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
 }
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--color-text);
   font-variation-settings: 'opsz' 96;
+  margin: 0;
 }
 
 .title em {
   font-style: italic;
   color: var(--color-accent);
-  font-weight: 400;
 }
 
-/* Honest personal note (replaces the fake-client quote) */
-.honestNote {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 1rem;
-  padding: 2.5rem 0 3rem;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  margin: 0 0 3rem 0;
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0;
+  padding-bottom: 0.25rem;
+}
+
+/* ── Diagram ── */
+.diagram {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 4rem;
 }
 
-.mark {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 6rem;
-  line-height: 0.8;
-  color: var(--color-accent);
-  grid-row: 1;
-  grid-column: 1;
-  font-variation-settings: 'opsz' 144;
-  padding-top: 0.5rem;
+/* ── Horizontal track ── */
+.track {
+  position: absolute;
+  top: 20px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.quote {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.4vw, 2rem);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-  grid-row: 1;
-  grid-column: 2;
-  font-variation-settings: 'opsz' 96;
-  max-width: 820px;
+.trackFill {
+  height: 100%;
+  width: 100%;
+  background: var(--color-border);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
 }
 
-.credit {
-  grid-column: 2;
+.diagram[data-visible] .trackFill {
+  transform: scaleX(1);
+}
+
+/* ── Node column ── */
+.node {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  margin-top: 2rem;
+  align-items: center;
+  padding: 0 0.75rem;
 }
 
-.creditName {
-  font-size: 0.95rem;
-  font-weight: 500;
+.node:first-child { padding-left: 0; }
+.node:last-child  { padding-right: 0; }
+
+/* ── Circle node ── */
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.75rem;
+
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i) * 0.18s + 0.5s);
+}
+
+.diagram[data-visible] .dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulse-node 2.8s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.6s + 1.8s);
+  animation-play-state: paused;
+}
+
+.diagram[data-visible] .dot::after {
+  animation-play-state: running;
+}
+
+@keyframes pulse-node {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(2);   opacity: 0; }
+}
+
+.dotCore {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: block;
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.25rem;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition-delay: calc(var(--i) * 0.18s + 0.85s);
+}
+
+.diagram[data-visible] .card {
+  opacity: 1;
+  transform: none;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.cardNum {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--color-text);
+  font-variation-settings: 'opsz' 48;
+  margin: 0 0 0.75rem;
 }
 
-.creditRole {
-  font-size: 0.85rem;
+.cardDesc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Footer row ── */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.footNote {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
   color: var(--color-text-muted);
   font-style: italic;
-  font-family: var(--font-serif);
   font-variation-settings: 'opsz' 48;
+  max-width: 580px;
+  margin: 0;
 }
 
-/* Process steps */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3rem 4rem;
-  padding-top: 3rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.25rem;
-  align-items: start;
-}
-
-.stepIdx {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-accent);
-  letter-spacing: 0.08em;
-  padding-top: 6px;
-}
-
-.stepBody {
-  display: flex;
-  flex-direction: column;
+.footCta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.stepTitle {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  font-variation-settings: 'opsz' 60;
-  line-height: 1.15;
-}
-
-.stepDesc {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  max-width: 440px;
-}
-
-/* Responsive */
+/* ── Responsive ── */
 @media (max-width: 900px) {
-  .honestNote { grid-template-columns: 1fr; }
-  .mark { grid-column: 1; font-size: 3.5rem; }
-  .quote, .credit { grid-column: 1; }
-  .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+  .headerRow {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .diagram {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 20px;
+  }
+
+  .track {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .trackFill {
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .diagram[data-visible] .trackFill {
+    transform: scaleY(1);
+  }
+
+  .node {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 0 0 2.5rem 0;
+  }
+
+  .node:first-child,
+  .node:last-child { padding-left: 0; padding-right: 0; }
+
+  .dot {
+    margin-bottom: 0;
+    margin-left: -20px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .dotCore { width: 8px; height: 8px; }
+
+  .card { flex: 1; }
+
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 1.25rem 1rem; }
+  .diagram { padding-left: 18px; }
+  .dot { margin-left: -18px; width: 32px; height: 32px; }
 }
