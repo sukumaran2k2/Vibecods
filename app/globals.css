@@ -198,6 +198,8 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 @media (max-width: 768px) {
   .section { padding: var(--space-6) 0; }
+  html { scroll-snap-type: none; }
+  .section { scroll-snap-align: none; }
 }
 
 /* ==========================================
