@@ -8,17 +8,18 @@ const NAV_LINKS = [
   { label: 'Work',        href: '#projects' },
   { label: 'Toolkit',     href: '#skills' },
   { label: 'Process',     href: '#testimonials' },
-  { label: 'Journal',     href: '#blog' },
+  { label: 'Blog',        href: '/blog' },
   { label: 'Contact',     href: '#contact' },
 ];
 
 const SERVICE_LINKS = [
-  { label: 'Web Development',  href: '/services/web-dev' },
-  { label: 'UI/UX Design',     href: '/services/ui-ux' },
-  { label: 'E-Commerce',       href: '/services/ecommerce' },
-  { label: 'SEO Optimization', href: '/services/seo' },
-  { label: 'API Development',  href: '/services/api' },
-  { label: 'Maintenance',      href: '/services/maintenance' },
+  { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'Web Development',   href: '/services/web-dev' },
+  { label: 'UI/UX Design',      href: '/services/ui-ux' },
+  { label: 'E-Commerce',        href: '/services/ecommerce' },
+  { label: 'SEO Optimization',  href: '/services/seo' },
+  { label: 'API Development',   href: '/services/api' },
+  { label: 'Maintenance',       href: '/services/maintenance' },
 ];
 
 const SOCIALS = [
@@ -52,7 +53,7 @@ export default function Footer() {
               />
             </Link>
             <p className={styles.tagline}>
-              A full‑stack web studio based in Chennai.
+              Web development &amp; digital marketing studio in Chennai.
               Currently taking on new client projects.
             </p>
           </div>

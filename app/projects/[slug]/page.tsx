@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
@@ -6,8 +7,29 @@ import { PROJECTS } from "@/lib/data";
 import styles from "./ProjectDetail.module.css";
 import AnimateIn from "./AnimateIn";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.vibecods.com";
+
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata(props: ProjectPageProps): Promise<Metadata> {
+  const params = await props.params;
+  const project = PROJECTS.find((p) => p.slug === params.slug);
+  if (!project) return {};
+  return {
+    title: `${project.title} — ${project.category} Project | Vibecods`,
+    description: project.desc,
+    alternates: {
+      canonical: `${BASE_URL}/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — Vibecods Portfolio`,
+      description: project.desc,
+      url: `${BASE_URL}/projects/${project.slug}`,
+      images: project.image ? [{ url: project.image }] : undefined,
+    },
+  };
 }
 
 export default async function ProjectPage(props: ProjectPageProps) {
@@ -20,9 +42,34 @@ export default async function ProjectPage(props: ProjectPageProps) {
 
   const otherProjects = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 2);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${BASE_URL}/#projects` },
+      { "@type": "ListItem", position: 3, name: project.title, item: `${BASE_URL}/projects/${project.slug}` },
+    ],
+  };
+
   return (
     <main className={styles.page}>
       <Navbar />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
+      {/* ── Breadcrumb nav ── */}
+      <nav aria-label="Breadcrumb">
+        <div className="container">
+          <ol>
+            <li><Link href="/">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/#projects">Projects</Link></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{project.title}</li>
+          </ol>
+        </div>
+      </nav>
 
       {/* ── Hero ── */}
       <section className={styles.hero}>

@@ -8,6 +8,28 @@ import styles from "./ServiceDetail.module.css";
 import AnimateIn from "./AnimateIn";
 import { ProcessTimeline, FaqItem } from "./ServiceClient";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.vibecods.com";
+
+const SEO_TITLES: Record<string, string> = {
+  "digital-marketing": "Digital Marketing Services in Chennai",
+  "web-dev": "Website Development Services in Chennai",
+  "ui-ux": "UI/UX Design Services in Chennai",
+  "ecommerce": "E-commerce Website Development Chennai",
+  "seo": "SEO Services in Chennai",
+  "api": "API Development Services in Chennai",
+  "maintenance": "Website Maintenance & Support Chennai",
+};
+
+const SEO_DESCRIPTIONS: Record<string, string> = {
+  "digital-marketing": "Result-driven digital marketing services in Chennai by Vibecods. PPC, SEO, social media, email automation, and analytics to grow your business. Get a free consultation.",
+  "web-dev": "Professional website development services in Chennai by Vibecods. Custom Next.js, React, and Node.js web apps built for speed, security, and scalability. Request a quote.",
+  "ui-ux": "Expert UI/UX design services in Chennai by Vibecods. User research, wireframes, Figma prototypes, and design systems that improve usability and conversion. Get started.",
+  "ecommerce": "E-commerce website development in Chennai by Vibecods. Shopify, WooCommerce, and custom stores with Razorpay, UPI payments, and conversion-optimised checkout. Request a quote.",
+  "seo": "Professional SEO services in Chennai by Vibecods. Technical SEO audits, Core Web Vitals optimization, keyword strategy, and link building for sustainable organic growth. Request an SEO audit.",
+  "api": "Custom API development services in Chennai by Vibecods. REST and GraphQL APIs with authentication, rate limiting, documentation, and monitoring. Get a free consultation.",
+  "maintenance": "Website maintenance and support services in Chennai by Vibecods. 24/7 monitoring, security patches, performance tuning, and monthly reports. Plans from ₹15,000/month.",
+};
+
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
 }
@@ -16,7 +38,21 @@ export async function generateMetadata(props: ServicePageProps): Promise<Metadat
   const params = await props.params;
   const service = SERVICES.find((s) => s.id === params.slug);
   if (!service) return {};
-  return { title: `${service.title} — Vibecods`, description: service.desc };
+  const seoTitle = SEO_TITLES[service.id] || `${service.title} in Chennai`;
+  const seoDesc = SEO_DESCRIPTIONS[service.id] || service.desc;
+  return {
+    title: `${seoTitle} | Vibecods`,
+    description: seoDesc,
+    alternates: {
+      canonical: `${BASE_URL}/services/${service.id}`,
+    },
+    openGraph: {
+      title: `${seoTitle} | Vibecods`,
+      description: seoDesc,
+      url: `${BASE_URL}/services/${service.id}`,
+      type: "website",
+    },
+  };
 }
 
 export function generateStaticParams() {
@@ -32,26 +68,87 @@ export default async function ServicePage(props: ServicePageProps) {
   const idx = SERVICES.findIndex((s) => s.id === service.id);
   let sectionNum = 0;
 
+  const serviceCtaText: Record<string, string> = {
+    "seo": "Request an SEO Audit",
+    "web-dev": "Get a Website Quote",
+    "digital-marketing": "Get a Marketing Plan",
+    "ecommerce": "Get a Store Quote",
+    "ui-ux": "Start a Design Project",
+    "api": "Get an API Quote",
+    "maintenance": "Get a Maintenance Plan",
+  };
+
+  const faqJsonLd = service.faq && service.faq.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: service.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  } : null;
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: SEO_DESCRIPTIONS[service.id] || service.desc,
+    provider: {
+      "@type": "ProfessionalService",
+      name: "Vibecods",
+      url: BASE_URL,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Chennai",
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: { "@type": "City", name: "Chennai" },
+    url: `${BASE_URL}/services/${service.id}`,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${BASE_URL}/#services` },
+      { "@type": "ListItem", position: 3, name: service.title, item: `${BASE_URL}/services/${service.id}` },
+    ],
+  };
+
   return (
     <main className={styles.page}>
       <Navbar />
 
-      {/* ══════ 1. CINEMATIC HERO ══════ */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
+
+      {/* ── Breadcrumb nav ── */}
+      <nav aria-label="Breadcrumb">
+        <div className="container">
+          <ol>
+            <li><Link href="/">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/#services">Services</Link></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{service.title}</li>
+          </ol>
+        </div>
+      </nav>
+
+      {/* ══════ 1. HERO — split layout ══════ */}
       <section className={styles.hero}>
-        {service.image && (
-          <div className={styles.heroBg}>
-            <Image src={service.image} alt="" fill className={styles.heroBgImg} priority sizes="100vw" unoptimized />
-            <div className={styles.heroBgOverlay} />
-          </div>
-        )}
-
         <div className={`container ${styles.heroInner}`}>
-          <Link href="/#services" className={styles.backLink}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
-            Services
-          </Link>
-
+          {/* Left: text */}
           <div className={styles.heroContent}>
+            <Link href="/#services" className={styles.backLink}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+              Services
+            </Link>
+
             <AnimateIn animation="blur-in" duration={900}>
               <span className={styles.eyebrow}>
                 <span className={styles.eyebrowDot} style={{ background: service.color }} />
@@ -60,7 +157,7 @@ export default async function ServicePage(props: ServicePageProps) {
             </AnimateIn>
 
             <AnimateIn animation="slide-up" delay={120} duration={900}>
-              <h1 className={styles.title}>{service.title}</h1>
+              <h1 className={styles.title}>{SEO_TITLES[service.id] || `${service.title} in Chennai`}</h1>
             </AnimateIn>
 
             {service.tagline && (
@@ -76,19 +173,27 @@ export default async function ServicePage(props: ServicePageProps) {
             <AnimateIn animation="fade-up" delay={440}>
               <div className={styles.ctaGroup}>
                 <Link href="/#contact" className={styles.ctaPrimary}>
-                  Start a project
+                  {serviceCtaText[service.id] || "Get a Free Consultation"}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
                 </Link>
                 <Link href="/#contact" className={styles.ctaOutline}>Get in touch</Link>
               </div>
             </AnimateIn>
+
+            <AnimateIn animation="fade-in" delay={500} className={styles.heroNum}>
+              <span>0{idx + 1}</span>
+              <span className={styles.heroNumSlash}>/</span>
+              <span>0{SERVICES.length}</span>
+            </AnimateIn>
           </div>
 
-          <AnimateIn animation="fade-in" delay={300} className={styles.heroNum}>
-            <span>0{idx + 1}</span>
-            <span className={styles.heroNumSlash}>/</span>
-            <span>0{SERVICES.length}</span>
-          </AnimateIn>
+          {/* Right: image */}
+          {service.image && (
+            <div className={styles.heroBg}>
+              <Image src={service.image} alt={`${service.title} services in Chennai by Vibecods`} fill className={styles.heroBgImg} priority sizes="50vw" unoptimized />
+              <div className={styles.heroBgOverlay} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -265,7 +370,7 @@ export default async function ServicePage(props: ServicePageProps) {
                 <Link href={`/services/${s.id}`} className={styles.relatedCard}>
                   {s.image && (
                     <div className={styles.relatedImg}>
-                      <Image src={s.image} alt={s.title} fill sizes="400px" style={{ objectFit: "cover" }} unoptimized />
+                      <Image src={s.image} alt={`${s.title} services in Chennai`} fill sizes="400px" style={{ objectFit: "cover" }} unoptimized />
                     </div>
                   )}
                   <div className={styles.relatedBody}>

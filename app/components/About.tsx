@@ -35,15 +35,16 @@ export default function About() {
           <div className={styles.topLeft}>
             <span className="eyebrow">About / Vibecods</span>
             <h2 className={styles.title}>
-              A full‑stack web studio with a preference for
-              <em> considered, long-lived software.</em>
+              A web development &amp; digital marketing studio
+              <em> built on craft, clarity, and results.</em>
             </h2>
           </div>
           <p className={styles.intro}>
-            I started building for the web because I liked the idea of making
-            small, well-made things that stay on the internet for years. I
-            partner with founders, agencies, and in-house teams on marketing
-            sites, product UIs, and full-stack web apps.
+            Vibecods was founded by Sukumaran S., a full‑stack developer based
+            in Chennai with hands‑on experience across web development, SEO,
+            digital marketing, and e‑commerce. We partner with founders,
+            agencies, and product teams on websites, web apps, and growth
+            campaigns — built to perform and built to last.
           </p>
         </div>
 

@@ -13,17 +13,17 @@ export default function Hero() {
         </div>
 
         <h1 className={styles.heading}>
-          Web Development Studio<br />
-          in Chennai — <em>Websites</em><br />
-          &amp; Web Apps
+          Web Development &amp;<br />
+          Digital Marketing Studio<br />
+          in <em>Chennai</em>
         </h1>
 
         <div className={styles.secondary}>
           <p className={styles.lede}>
-            Vibecods is a full‑stack web studio based in Chennai.
-            We work end‑to‑end — from the typography on the page to the
-            API routes and data behind it. Currently taking on new
-            client projects: small, well‑scoped, and done properly.
+            Vibecods is a full‑stack web development and digital marketing
+            studio based in Chennai. We build websites, web apps, e‑commerce
+            stores, and run SEO &amp; growth campaigns — end‑to‑end.
+            Currently taking on new client projects.
           </p>
 
           <div className={styles.ctaGroup}>
@@ -34,7 +34,7 @@ export default function Hero() {
               </svg>
             </a>
             <a href="#contact" className="btn btn-ghost btn-lg" id="hero-contact-btn">
-              Start a project
+              Get a Free Consultation
             </a>
           </div>
         </div>
@@ -42,8 +42,8 @@ export default function Hero() {
         <div className={styles.currentlyRow}>
           <span className={styles.currentlyLabel}>Currently</span>
           <p className={styles.currentlyText}>
-            Available for new client projects · building marketing sites,
-            product UIs, and full‑stack web apps end‑to‑end · taking a
+            Available for new client projects · web development, SEO,
+            digital marketing, e‑commerce, and UI/UX design · taking a
             small number of engagements at once so each one gets real
             attention.
           </p>

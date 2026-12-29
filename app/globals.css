@@ -203,6 +203,41 @@ input, textarea, select { font-family: inherit; color: inherit; }
 }
 
 /* ==========================================
+   BREADCRUMB NAVIGATION (shared across detail pages)
+   ========================================== */
+nav[aria-label="Breadcrumb"] {
+  padding: 5.5rem 0 0;
+}
+
+nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
+
+nav[aria-label="Breadcrumb"] a {
+  color: var(--color-text-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav[aria-label="Breadcrumb"] a:hover {
+  color: var(--color-text);
+}
+
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================
    SECTION HEADER
    ========================================== */
 .section-header {

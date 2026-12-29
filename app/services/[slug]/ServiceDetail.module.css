@@ -12,50 +12,29 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ── 1. CINEMATIC HERO ── */
+/* ── 1. HERO — split layout (text left, image right) ── */
 
 .hero {
   position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: flex-end;
   overflow: hidden;
-}
-
-.heroBg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.heroBgImg {
-  object-fit: cover;
-  filter: brightness(0.85) saturate(1.15);
-  opacity: 1;
-  transform: scale(1.05);
-  animation: heroZoom 20s var(--ease-out-expo) forwards;
-}
-
-@keyframes heroZoom {
-  to { transform: scale(1); }
-}
-
-.heroBgOverlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 65%, var(--color-bg) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, transparent 35%);
+  background: var(--color-bg-inverse);
 }
 
 .heroInner {
   position: relative;
   z-index: 1;
-  padding-bottom: clamp(3rem, 8vh, 6rem);
-  padding-top: 8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 85vh;
+}
+
+.heroContent {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1.5rem;
+  padding: clamp(7rem, 14vh, 10rem) clamp(2rem, 5vw, 5rem) clamp(3rem, 6vh, 5rem) 0;
 }
 
 .backLink {
@@ -63,24 +42,16 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.4);
   text-decoration: none;
   transition: color 0.3s;
-  margin-bottom: 1rem;
 }
 
 .backLink:hover {
-  color: #fff;
-}
-
-.heroContent {
-  max-width: 760px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .eyebrow {
@@ -88,10 +59,10 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .eyebrowDot {
@@ -109,53 +80,27 @@
 
 .title {
   font-family: var(--font-heading);
-  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: #fff;
 }
 
 .tagline {
   font-family: var(--font-heading);
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-weight: 400;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.7);
   letter-spacing: -0.01em;
 }
 
 .desc {
-  font-size: clamp(1rem, 1.8vw, 1.2rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.65);
-  max-width: 600px;
-}
-
-.heroPills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 0.25rem;
-}
-
-.heroPill {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.75);
-  transition: background 0.3s, border-color 0.3s;
-}
-
-.heroPill:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.25);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 520px;
 }
 
 .ctaGroup {
@@ -203,14 +148,41 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* Hero — image column */
+.heroBg {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBgImg {
+  object-fit: cover;
+  filter: brightness(0.9) saturate(1.1);
+  transform: scale(1.03);
+  animation: heroZoom 18s var(--ease-out-expo) forwards;
+}
+
+@keyframes heroZoom {
+  to { transform: scale(1); }
+}
+
+.heroBgOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-bg-inverse) 0%, transparent 30%),
+    linear-gradient(180deg, var(--color-bg-inverse) 0%, transparent 15%),
+    linear-gradient(180deg, transparent 80%, var(--color-bg-inverse) 100%);
+  z-index: 1;
+}
+
 .heroNum {
   position: absolute;
-  right: clamp(1rem, 4vw, 6rem);
-  bottom: clamp(3rem, 8vh, 6rem);
+  left: 0;
+  bottom: clamp(2rem, 5vh, 4rem);
   font-family: var(--font-mono);
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.06);
   letter-spacing: -0.02em;
   line-height: 1;
   pointer-events: none;
@@ -220,6 +192,32 @@
 .heroNumSlash {
   margin: 0 4px;
   opacity: 0.4;
+}
+
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.25rem;
+}
+
+.heroPill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.75);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.heroPill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 /* ── 2. SECTION SHARED ── */
@@ -848,6 +846,26 @@
    ═══════════════════════════════════════════════ */
 
 @media (max-width: 1024px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .heroContent {
+    padding: clamp(7rem, 14vh, 9rem) 0 clamp(2rem, 4vh, 3rem);
+  }
+
+  .heroBg {
+    height: 40vh;
+    min-height: 260px;
+  }
+
+  .heroBgOverlay {
+    background:
+      linear-gradient(180deg, var(--color-bg-inverse) 0%, transparent 20%),
+      linear-gradient(180deg, transparent 75%, var(--color-bg-inverse) 100%);
+  }
+
   .contentGrid {
     grid-template-columns: 1fr 280px;
     gap: 2rem;
@@ -859,8 +877,9 @@
 }
 
 @media (max-width: 768px) {
-  .hero {
-    min-height: 80vh;
+  .heroBg {
+    height: 35vh;
+    min-height: 220px;
   }
 
   .heroNum {
@@ -891,12 +910,13 @@
 }
 
 @media (max-width: 480px) {
-  .hero {
-    min-height: 70vh;
+  .heroBg {
+    height: 28vh;
+    min-height: 180px;
   }
 
   .title {
-    font-size: clamp(2rem, 10vw, 2.8rem);
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
   }
 
   .tagline {

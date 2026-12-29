@@ -114,8 +114,12 @@ export default function Contact() {
 
           <aside className={styles.aside}>
             <p className={styles.note}>
-              Marketing sites, product UIs, full-stack web apps.
-              The project, what it needs, and anything I should know.
+              <a href="/services/web-dev">Website development</a>,{' '}
+              <a href="/services/digital-marketing">digital marketing</a>,{' '}
+              <a href="/services/seo">SEO</a>,{' '}
+              <a href="/services/ecommerce">e-commerce</a>, and{' '}
+              <a href="/services/ui-ux">UI/UX design</a>.
+              Tell us about the project and what it needs.
             </p>
             <div className={styles.avail}>
               <span className={styles.availDot} />
