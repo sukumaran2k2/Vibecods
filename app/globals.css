@@ -118,7 +118,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 body {
@@ -182,8 +182,12 @@ input, textarea, select { font-family: inherit; color: inherit; }
    ========================================== */
 .container {
   width: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 4rem);
+  padding: 0 clamp(1rem, 4vw, 6rem);
+}
+
+@media (min-width: 1280px) {
+  html { font-size: 16px; }
+  .container { padding: 0 clamp(1rem, 3vw, 4rem); }
 }
 
 .section {
@@ -399,6 +403,14 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  html { font-size: 15px; }
+  .section { padding: var(--space-5) 0; }
+  .section-title { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  .btn { padding: 0.75rem 1.1rem; font-size: 0.85rem; }
+  .btn-lg { padding: 0.85rem 1.3rem; font-size: 0.88rem; }
 }
 
 /* ==========================================

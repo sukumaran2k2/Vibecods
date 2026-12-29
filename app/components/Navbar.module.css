@@ -210,4 +210,10 @@
 
 @media (max-width: 480px) {
   .actions .btn { display: none; }
+  .logoImage { height: 36px; }
+}
+
+@media (max-width: 360px) {
+  .logoImage { height: 32px; }
+  .inner { gap: 1rem; }
 }

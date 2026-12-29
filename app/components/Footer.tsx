@@ -41,7 +41,14 @@ export default function Footer() {
                 alt="Vibecods"
                 width={140}
                 height={36}
-                className={styles.footerLogo}
+                className={`${styles.footerLogo} ${styles.logoLight}`}
+              />
+              <Image
+                src="/vibecods-logo-dark.png"
+                alt="Vibecods"
+                width={140}
+                height={36}
+                className={`${styles.footerLogo} ${styles.logoDark}`}
               />
             </Link>
             <p className={styles.tagline}>

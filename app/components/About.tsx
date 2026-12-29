@@ -66,43 +66,6 @@ export default function About() {
             </div>
           </div>
 
-          <aside className={styles.bandRight}>
-            <dl className={styles.facts}>
-              <div className={styles.fact}>
-                <dt>Name</dt>
-                <dd>Sukumaran S.</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Discipline</dt>
-                <dd>Full-stack web development</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Based</dt>
-                <dd>Chennai, India (IST +05:30)</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Stack</dt>
-                <dd>Next.js · React · TypeScript · Node.js · MongoDB</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Serves</dt>
-                <dd>Founders, agencies, and product teams worldwide</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Status</dt>
-                <dd className={styles.statusActive}>
-                  <span className={styles.dot} />
-                  Taking new client projects
-                </dd>
-              </div>
-            </dl>
-            <a href="#contact" className={styles.cta}>
-              Start a project
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7" /><path d="M8 7h9v9" />
-              </svg>
-            </a>
-          </aside>
         </div>
       </div>
     </section>

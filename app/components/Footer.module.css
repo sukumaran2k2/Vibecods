@@ -32,6 +32,12 @@
   object-fit: contain;
 }
 
+.logoLight  { display: block; }
+.logoDark   { display: none; }
+
+:global([data-theme='dark']) .logoLight { display: none; }
+:global([data-theme='dark']) .logoDark  { display: block; }
+
 .wordmarkText {
   font-family: var(--font-serif);
   font-style: italic;
@@ -150,4 +156,13 @@
   .brandCol { grid-column: span 1; }
   .colophon { grid-template-columns: 1fr; text-align: left; gap: 0.5rem; }
   .setInFraunces, .bottomLinks { text-align: left; justify-content: flex-start; }
+}
+
+@media (max-width: 400px) {
+  .grid { gap: 2rem; padding: 2.5rem 0 2rem; }
+  .footerLogo { width: 110px; }
+  .tagline { font-size: 0.85rem; }
+  .link { font-size: 0.82rem; }
+  .colophon { padding: 1.25rem 0 1.5rem; font-size: 0.72rem; }
+  .bottomLinks { gap: 1rem; }
 }
