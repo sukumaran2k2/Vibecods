@@ -1,11 +1,5 @@
 import styles from "./About.module.css";
 
-const STATS = [
-  { value: "3+", label: "Years building for the web" },
-  { value: "20+", label: "Projects shipped" },
-  { value: "100%", label: "Client satisfaction" },
-];
-
 const PRINCIPLES = [
   {
     index: "01",
@@ -39,27 +33,19 @@ export default function About() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.topLeft}>
-            <span className="eyebrow">About / Studio of one</span>
+            <span className="eyebrow">About / Vibecods</span>
             <h2 className={styles.title}>
-              An independent full-stack practice with a preference for
-              <em> considered, long-lived software.</em>
+              A web development &amp; digital marketing studio
+              <em> built on craft, clarity, and results.</em>
             </h2>
           </div>
           <p className={styles.intro}>
-            I started building for the web because I liked the idea of making
-            small, well-made things that stay on the internet for years. I
-            partner with founders, agencies, and in-house teams on marketing
-            sites, product UIs, and full-stack web apps.
+            Vibecods was founded by Sukumaran S., a full‑stack developer based
+            in Chennai with hands‑on experience across web development, SEO,
+            digital marketing, and e‑commerce. We partner with founders,
+            agencies, and product teams on websites, web apps, and growth
+            campaigns — built to perform and built to last.
           </p>
-        </div>
-
-        <div className={styles.stats}>
-          {STATS.map(({ value, label }) => (
-            <div key={label} className={styles.stat}>
-              <span className={styles.statValue}>{value}</span>
-              <span className={styles.statLabel}>{label}</span>
-            </div>
-          ))}
         </div>
 
         <div className={styles.band}>
@@ -81,43 +67,6 @@ export default function About() {
             </div>
           </div>
 
-          <aside className={styles.bandRight}>
-            <dl className={styles.facts}>
-              <div className={styles.fact}>
-                <dt>Name</dt>
-                <dd>Sukumaran S.</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Discipline</dt>
-                <dd>Full-stack web development</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Based</dt>
-                <dd>Chennai, India (IST +05:30)</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Stack</dt>
-                <dd>Next.js · React · TypeScript · Node.js · MongoDB</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Serves</dt>
-                <dd>Founders, agencies, and product teams worldwide</dd>
-              </div>
-              <div className={styles.fact}>
-                <dt>Status</dt>
-                <dd className={styles.statusActive}>
-                  <span className={styles.dot} />
-                  Taking new client projects
-                </dd>
-              </div>
-            </dl>
-            <a href="#contact" className={styles.cta}>
-              Start a project
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7" /><path d="M8 7h9v9" />
-              </svg>
-            </a>
-          </aside>
         </div>
       </div>
     </section>
