@@ -113,7 +113,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scroll-padding-top: 88px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -193,13 +192,10 @@ input, textarea, select { font-family: inherit; color: inherit; }
 .section {
   padding: var(--space-8) 0;
   position: relative;
-  scroll-snap-align: start;
 }
 
 @media (max-width: 768px) {
   .section { padding: var(--space-6) 0; }
-  html { scroll-snap-type: none; }
-  .section { scroll-snap-align: none; }
 }
 
 /* ==========================================
@@ -588,5 +584,5 @@ html {
     filter: none;
     transition: none;
   }
-  html { scroll-behavior: auto; scroll-snap-type: none; }
+  html { scroll-behavior: auto; }
 }
