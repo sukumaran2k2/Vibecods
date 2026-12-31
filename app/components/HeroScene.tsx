@@ -284,7 +284,6 @@ export default function HeroScene() {
     getPageHiddenSnapshot,
     getPageHiddenServerSnapshot,
   );
-  const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [inView, setInView] = useState(true);
 
   useEffect(() => {
@@ -299,8 +298,7 @@ export default function HeroScene() {
     return () => observer.disconnect();
   }, []);
 
-  const paused = userPaused ?? prefersReducedMotion;
-  const suspended = paused || !inView || pageHidden;
+  const suspended = prefersReducedMotion || !inView || pageHidden;
 
   return (
     <div className={styles.stickerStage}>
@@ -626,25 +624,6 @@ export default function HeroScene() {
           </g>
         </svg>
       </div>
-
-      {/* Accessible Pause/Play control for continuous motion (WCAG 2.2.2) */}
-      <button
-        type="button"
-        className={styles.motionToggle}
-        onClick={() => setUserPaused(!paused)}
-      >
-        {paused ? (
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        ) : (
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1" />
-            <rect x="14" y="4" width="4" height="16" rx="1" />
-          </svg>
-        )}
-        <span>{paused ? 'Play animation' : 'Pause animation'}</span>
-      </button>
     </div>
   );
 }
