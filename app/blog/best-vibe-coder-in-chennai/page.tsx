@@ -3,11 +3,15 @@ import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import styles from "../[slug]/BlogDetail.module.css";
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.vibecods.com";
+const url = BASE_URL + "/blog/best-vibe-coder-in-chennai";
+
 export const metadata = {
+  alternates: { canonical: url },
   title: "Best Vibe Coder in Chennai: Expert Development Services",
   description:
     "Discover the best Vibe coder in Chennai with Vibecods. Expert development services, innovative solutions, and proven results for your business needs.",
-  authors: [{ name: "Vibecods", url: "https://www.vibecods.com" }],
+  authors: [{ name: "Vibecods", url: BASE_URL }],
   keywords: [
     "Vibecods",
     "Vibe coder",
@@ -19,11 +23,11 @@ export const metadata = {
     title: "Find the Best Vibe Coder in Chennai - Vibecods",
     description:
       "Discover the best Vibe coder in Chennai with Vibecods. Expert development services, innovative solutions, and proven results for your business needs.",
-    url: "https://www.vibecods.com/blog/best-vibe-coder-chennai",
+    url,
     siteName: "Vibecods",
     images: [
       {
-        url: "https://www.vibecods.com/VibecodsLogo.svg",
+        url: `${BASE_URL}/VibecodsLogo.svg`,
         alt: "Vibecods logo",
       },
     ],
@@ -35,7 +39,7 @@ export const metadata = {
     title: "Chennai's Best Vibe Coder for Premium Development",
     description:
       "Discover the best Vibe coder in Chennai with Vibecods. Expert development services, innovative solutions, and proven results for your business needs.",
-    images: ["https://www.vibecods.com/VibecodsLogo.svg"],
+    images: [`${BASE_URL}/VibecodsLogo.svg`],
   },
   robots: {
     index: true,
@@ -58,7 +62,7 @@ export default function CustomBlogExample() {
     `Look for professionals who demonstrate transparency in their processes, provide regular project updates, and offer post-deployment support to ensure long-term success.`,
     `Vibecods stands as Chennai's premier destination for exceptional coding services, embodying the essence of what makes the best Vibe coder in Chennai. Our team of experienced developers combines technical excellence with creative innovation to deliver solutions that exceed client expectations.`,
     `Located in the heart of Chennai's tech district, Vibecods has established itself as a trusted partner for businesses seeking reliable, scalable, and cutting-edge development services. Our commitment to quality, attention to detail, and customer-centric approach has earned us recognition as industry leaders.`,
-    `We specialize in creating custom software solutions that drive business growth and digital transformation. Visit https://www.vibecods.com/ to learn more about our comprehensive services and discover how we can help bring your vision to life.`,
+    `We specialize in creating custom software solutions that drive business growth and digital transformation. Visit our website to learn more about our comprehensive services and discover how we can help bring your vision to life.`,
   ];
 
   const faqs = [

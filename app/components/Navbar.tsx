@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { useTheme } from "./ThemeProvider";
@@ -71,8 +72,11 @@ export default function Navbar() {
           aria-label="Vibecods — Home"
           onClick={handleLogoClick}
         >
-          <img
-            src="/vibecods-logo.png"
+          <Image
+            unoptimized
+            width={1679}
+            height={theme === "dark" ? 377 : 383}
+            src={theme === "dark" ? "/vibecods-logo-dark.webp" : "/vibecods-logo.webp"}
             alt="Vibecods"
             className={styles.logoImage}
           />

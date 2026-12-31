@@ -1,12 +1,36 @@
+import { BLOG_POSTS, PROJECTS, SERVICES } from "@/lib/data";
+import { getCustomBlogPages } from "@/lib/blog";
 import type { MetadataRoute } from 'next';
 
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vibecods.com';
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
+  const services = SERVICES.map(service => service.id);
+  const projects = PROJECTS.map(project => project.slug);
+  const blogPosts = [...BLOG_POSTS, ...getCustomBlogPages()].map(post => post.slug);
+
   return [
-    {
-      url: 'https://webify.dev',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
+    { url: BASE,          lastModified: now, changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${BASE}/blog`, lastModified: now, changeFrequency: 'weekly',  priority: 0.8 },
+    ...services.map((s) => ({
+      url: `${BASE}/services/${s}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+    ...projects.map((p) => ({
+      url: `${BASE}/projects/${p}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...blogPosts.map((b) => ({
+      url: `${BASE}/blog/${b}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
   ];
 }

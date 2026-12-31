@@ -1,5 +1,6 @@
 import styles from './Footer.module.css';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const NAV_LINKS = [
   { label: 'About',       href: '#about' },
@@ -7,24 +8,24 @@ const NAV_LINKS = [
   { label: 'Work',        href: '#projects' },
   { label: 'Toolkit',     href: '#skills' },
   { label: 'Process',     href: '#testimonials' },
-  { label: 'Journal',     href: '#blog' },
+  { label: 'Blog',        href: '/blog' },
   { label: 'Contact',     href: '#contact' },
 ];
 
 const SERVICE_LINKS = [
-  { label: 'Web Development',     href: '#services' },
-  { label: 'UI/UX Design',        href: '#services' },
-  { label: 'E-Commerce',          href: '#services' },
-  { label: 'SEO Optimization',    href: '#services' },
-  { label: 'API Development',     href: '#services' },
-  { label: 'Maintenance',         href: '#services' },
+  { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'Web Development',   href: '/services/web-dev' },
+  { label: 'UI/UX Design',      href: '/services/ui-ux' },
+  { label: 'E-Commerce',        href: '/services/ecommerce' },
+  { label: 'SEO Optimization',  href: '/services/seo' },
+  { label: 'API Development',   href: '/services/api' },
+  { label: 'Maintenance',       href: '/services/maintenance' },
 ];
 
 const SOCIALS = [
-  { label: 'GitHub',   href: '#' },
+  { label: 'GitHub',   href: 'https://github.com/sukumaran2k2' },
   { label: 'LinkedIn', href: '#' },
   { label: 'Twitter',  href: '#' },
-  { label: 'Dribbble', href: '#' },
 ];
 
 export default function Footer() {
@@ -36,11 +37,23 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <Link href="/" className={styles.wordmark} aria-label="Vibecods — Home">
-              <span className={styles.wordmarkText}>Vibecods</span>
-              <span className={styles.wordmarkDot} aria-hidden="true" />
+              <Image
+                src="/vibecods-logo.webp"
+                alt="Vibecods"
+                width={140}
+                height={36}
+                className={`${styles.footerLogo} ${styles.logoLight}`}
+              />
+              <Image
+                src="/vibecods-logo-dark.webp"
+                alt="Vibecods"
+                width={140}
+                height={36}
+                className={`${styles.footerLogo} ${styles.logoDark}`}
+              />
             </Link>
             <p className={styles.tagline}>
-              An independent full‑stack practice by Sukumaran, based in Chennai.
+              Web development &amp; digital marketing studio in Chennai.
               Currently taking on new client projects.
             </p>
           </div>

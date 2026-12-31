@@ -27,7 +27,7 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.65rem, 3.8vw, 2.65rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.028em;
@@ -83,7 +83,7 @@
 /* ── Large number ── */
 .cardNum {
   font-family: var(--font-serif);
-  font-size: 3.5rem;
+  font-size: 2.8rem;
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -114,7 +114,7 @@
 
 .cardLabel {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 400;
   letter-spacing: -0.015em;
   color: var(--color-text-invert);
@@ -193,5 +193,15 @@
 @media (max-width: 580px) {
   .grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .card { padding: 1.5rem 1.25rem; }
-  .cardNum { font-size: 2.5rem; }
+  .cardNum { font-size: 2rem; }
+  .skills { padding: var(--space-8) 0; }
+  .header { margin-bottom: 2.5rem; }
+}
+
+@media (max-width: 400px) {
+  .title { font-size: 1.5rem; }
+  .card { padding: 1.25rem 1rem; }
+  .cardLabel { font-size: 1rem; }
+  .pill { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+  .coda { font-size: 0.85rem; margin-top: 2.5rem; }
 }

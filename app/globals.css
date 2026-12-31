@@ -118,7 +118,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 body {
@@ -182,8 +182,12 @@ input, textarea, select { font-family: inherit; color: inherit; }
    ========================================== */
 .container {
   width: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 3vw, 4rem);
+  padding: 0 clamp(1rem, 4vw, 6rem);
+}
+
+@media (min-width: 1280px) {
+  html { font-size: 14px; }
+  .container { padding: 0 clamp(1rem, 3vw, 4rem); }
 }
 
 .section {
@@ -194,6 +198,43 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 @media (max-width: 768px) {
   .section { padding: var(--space-6) 0; }
+  html { scroll-snap-type: none; }
+  .section { scroll-snap-align: none; }
+}
+
+/* ==========================================
+   BREADCRUMB NAVIGATION (shared across detail pages)
+   ========================================== */
+nav[aria-label="Breadcrumb"] {
+  padding: 5.5rem 0 0;
+}
+
+nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
+
+nav[aria-label="Breadcrumb"] a {
+  color: var(--color-text-faint);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav[aria-label="Breadcrumb"] a:hover {
+  color: var(--color-text);
+}
+
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 /* ==========================================
@@ -218,7 +259,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 .section-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.8rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -399,6 +440,14 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  html { font-size: 13px; }
+  .section { padding: var(--space-5) 0; }
+  .section-title { font-size: clamp(1.5rem, 7vw, 1.85rem); }
+  .btn { padding: 0.75rem 1.1rem; font-size: 0.85rem; }
+  .btn-lg { padding: 0.85rem 1.3rem; font-size: 0.88rem; }
 }
 
 /* ==========================================

@@ -35,7 +35,7 @@
 }
 
 .title {
-  font-size: clamp(2.5rem, 3vw, 4rem);
+  font-size: clamp(2rem, 2.5vw, 3.25rem);
   line-height: 1.05;
   margin-bottom: 1rem;
 }
@@ -103,4 +103,20 @@
 
 .blockAlt li {
   margin-bottom: 0.65rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 75px 0 40px; }
+  .title { font-size: clamp(1.65rem, 4.5vw, 2.1rem); }
+  .content { padding-bottom: 60px; }
+  .block, .blockAlt { padding: 1.4rem 1.2rem; border-radius: 18px; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 65px 0 30px; }
+  .header { margin: 0 auto 1.5rem; }
+  .media { border-radius: 14px; margin-bottom: 2rem; }
+  .block, .blockAlt { padding: 1.2rem 1rem; border-radius: 14px; }
+  .subtitle { font-size: 0.92rem; }
 }

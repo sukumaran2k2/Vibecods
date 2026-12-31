@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    id: "Urban Nest",
+    id: "urban-nest",
     slug: "urban-nest",
     title: "Urban Nest",
     category: "Web App",
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     tech: ["React.js", "OpenWeatherMap API", "Geolocation", "CSS3"],
     emoji: "🌤️",
     gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-    image: "", // Needs a fallback if empty
+    image: "/weather-app-preview.jpg",
     link: "#",
     github: "#",
     featured: false,

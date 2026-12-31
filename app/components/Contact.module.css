@@ -22,7 +22,7 @@
 
 .ctaTitle {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 10vw, 7rem);
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -128,7 +128,7 @@
 }
 
 .input::placeholder {
-  color: var(--color-text-faint);
+  color: #9C9284;
   transition: opacity 0.3s ease;
 }
 
@@ -224,7 +224,7 @@ select.input option {
 
 .note {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-style: italic;
   line-height: 1.55;
   color: rgba(247, 245, 240, 0.85);
@@ -258,7 +258,7 @@ select.input option {
 
 .successTitle {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 400;
   color: var(--color-text-invert);
 }
@@ -295,4 +295,12 @@ select.input option {
   .row2 { grid-template-columns: 1fr; }
   .foot { flex-direction: column; align-items: stretch; }
   .send { text-align: center; }
+  .ctaTitle { font-size: clamp(1.65rem, 8vw, 2.5rem); }
+  .success { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .againBtn { margin-left: 0; }
+}
+
+@media (max-width: 360px) {
+  .chip { padding: 0.3rem 0.65rem; font-size: 0.72rem; }
+  .ctaTitle { font-size: 1.5rem; }
 }
