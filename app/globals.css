@@ -4,6 +4,7 @@
    DESIGN TOKENS — Editorial Studio
    ========================================== */
 :root {
+  color-scheme: light;
   /* Backgrounds — warm off-white, inspired by fine paper */
   --color-bg:           #F7F5F0;
   --color-bg-alt:       #EFEBE2;
@@ -76,6 +77,7 @@
    DARK MODE TOKENS
    ========================================== */
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-bg:           #0F0D0A;
   --color-bg-alt:       #161310;
   --color-bg-card:      #1C1915;
@@ -459,6 +461,7 @@ nav[aria-label="Breadcrumb"] [aria-current="page"] {
   --color-rose:          #a33;
   --color-bg-2:          var(--color-bg-alt);
   --color-bg-card-2:     var(--color-bg-alt);
+  --color-text-mid:      var(--color-text-muted);
 
   --spacing-xs:  var(--space-2);
   --spacing-sm:  var(--space-4);

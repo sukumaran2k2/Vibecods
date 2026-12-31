@@ -313,6 +313,10 @@
   transform: translate(2px, 2px);
 }
 
+:global([data-theme='dark']) .ctaGroup {
+  color: #f0ede6;
+}
+
 :global([data-theme='dark']) .ctaLabel,
 :global([data-theme='dark']) .ctaIconBox {
   background: #24211d;

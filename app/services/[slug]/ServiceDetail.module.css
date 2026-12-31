@@ -17,7 +17,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--color-bg-inverse);
+  background: #15130F;
 }
 
 .heroInner {
@@ -169,9 +169,9 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--color-bg-inverse) 0%, transparent 30%),
-    linear-gradient(180deg, var(--color-bg-inverse) 0%, transparent 15%),
-    linear-gradient(180deg, transparent 80%, var(--color-bg-inverse) 100%);
+    linear-gradient(90deg, #15130F 0%, transparent 30%),
+    linear-gradient(180deg, #15130F 0%, transparent 15%),
+    linear-gradient(180deg, transparent 80%, #15130F 100%);
   z-index: 1;
 }
 
@@ -862,8 +862,8 @@
 
   .heroBgOverlay {
     background:
-      linear-gradient(180deg, var(--color-bg-inverse) 0%, transparent 20%),
-      linear-gradient(180deg, transparent 75%, var(--color-bg-inverse) 100%);
+      linear-gradient(180deg, #15130F 0%, transparent 20%),
+      linear-gradient(180deg, transparent 75%, #15130F 100%);
   }
 
   .contentGrid {
