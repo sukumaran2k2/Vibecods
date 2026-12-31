@@ -68,7 +68,8 @@
 }
 
 .link:hover,
-.link.active {
+.link.active,
+.link[aria-current="page"] {
   color: var(--color-text);
 }
 
@@ -84,7 +85,8 @@
 }
 
 .link:hover .linkUnderline,
-.link.active .linkUnderline {
+.link.active .linkUnderline,
+.link[aria-current="page"] .linkUnderline {
   width: calc(100% - 1.8rem);
 }
 

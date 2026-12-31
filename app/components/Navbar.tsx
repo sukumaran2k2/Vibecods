@@ -8,20 +8,20 @@ import styles from "./Navbar.module.css";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#projects", label: "Work" },
-  { href: "#skills", label: "Toolkit" },
-  { href: "#testimonials", label: "Process" },
-  { href: "#blog", label: "Journal" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Work" },
+  { href: "/toolkit", label: "Toolkit" },
+  { href: "/process", label: "Process" },
+  { href: "/blog", label: "Journal" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState("");
   const { theme, toggle } = useTheme();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,18 +38,8 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const pathname = usePathname();
-
-  const handleNavClick = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
-    event.preventDefault();
-    setActiveLink(href);
-    setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const isActiveRoute = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname === "/") {
@@ -83,18 +73,22 @@ export default function Navbar() {
         </Link>
 
         <ul className={styles.links} role="list">
-          {NAV_LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className={`${styles.link} ${activeLink === href ? styles.active : ""}`}
-                onClick={(e) => handleNavClick(e, href)}
-              >
-                {label}
-                <span className={styles.linkUnderline} />
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ href, label }) => {
+            const isActive = isActiveRoute(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className={`${styles.link} ${isActive ? styles.active : ""}`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                  <span className={styles.linkUnderline} />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className={styles.actions}>
@@ -114,9 +108,9 @@ export default function Navbar() {
               </svg>
             )}
           </button>
-          <a href="#contact" className="btn btn-primary" id="nav-hire-btn">
+          <Link href="/contact" className="btn btn-primary" id="nav-hire-btn">
             Say hello
-          </a>
+          </Link>
           <button
             className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -136,25 +130,29 @@ export default function Navbar() {
         aria-hidden={!menuOpen}
       >
         <ul>
-          {NAV_LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className={styles.mobileLink}
-                onClick={(e) => handleNavClick(e, href)}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ href, label }) => {
+            const isActive = isActiveRoute(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className={styles.mobileLink}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
           <li>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className={`btn btn-primary ${styles.mobileCta}`}
               onClick={() => setMenuOpen(false)}
             >
               Say hello
-            </a>
+            </Link>
           </li>
         </ul>
       </div>
